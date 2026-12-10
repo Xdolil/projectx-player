@@ -1,0 +1,49 @@
+/* Lecteur : panneau de droite, passer l'intro, direct */
+/* ----- Panneau de droite : épisodes / playlist ----- */
+.panneau-lecteur {
+  position: absolute; top: 64px; right: 14px; bottom: 140px; z-index: 6;
+  width: min(360px, 42%);
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 10px;
+  color: var(--noir); background: var(--creme);
+  border: var(--bord); border-radius: 18px; box-shadow: 7px 7px 0 #000;
+  animation: glisse-droite 0.22s ease-out;
+}
+@keyframes glisse-droite { from { transform: translateX(40px); opacity: 0; } }
+.panneau-lecteur-entete { display: flex; align-items: center; gap: 8px; font-family: var(--titre); letter-spacing: 1px; }
+.panneau-lecteur-saisons { display: flex; gap: 5px; flex-wrap: wrap; }
+.panneau-lecteur-liste { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding-right: 4px; }
+.panneau-ligne {
+  display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; cursor: pointer;
+  font-family: "Fredoka", sans-serif; color: var(--noir);
+  background: var(--blanc); border: 2px solid var(--trait, #141414); border-radius: 10px;
+  padding: 5px; box-shadow: 2px 2px 0 #000;
+}
+.panneau-ligne:hover { background: var(--jaune); color: #141414; }
+.panneau-ligne.actif { background: var(--orange); color: #141414; }
+.panneau-ligne.vu:not(.actif) { opacity: 0.7; }
+.panneau-ligne img, .panneau-vignette {
+  width: 84px; aspect-ratio: 16 / 9; flex: 0 0 auto; object-fit: cover; border-radius: 6px;
+  background: var(--creme); display: flex; align-items: center; justify-content: center; font-family: var(--titre);
+}
+.panneau-ligne.compacte img, .panneau-ligne.compacte .panneau-vignette { width: 44px; aspect-ratio: 1; object-fit: contain; background: #fff; }
+.panneau-texte { flex: 1; min-width: 0; display: flex; flex-direction: column; font-size: 0.82rem; }
+.panneau-texte strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.panneau-texte small { opacity: 0.75; font-size: 0.72rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Repères d'intro / générique (sous le panneau) */
+.reperes { position: absolute; right: 14px; bottom: 102px; z-index: 6; display: flex; gap: 6px; }
+
+/* ----- Passer l'intro ----- */
+.bouton-passer-intro {
+  position: absolute; right: 24px; bottom: 104px; z-index: 5;
+  animation: saute 0.3s cubic-bezier(.2, 1.6, .5, 1);
+}
+
+/* ----- Direct ----- */
+.pastille-mode.direct { background: var(--rouge); color: white; animation: pulsation 1.6s ease-in-out infinite; }
+@keyframes pulsation { 50% { opacity: 0.65; } }
+
+/* Panneau ouvert : "Passer l'intro" se décale pour rester visible */
+.lecteur.panneau-ouvert .bouton-passer-intro { right: calc(min(360px, 42%) + 36px); }
+[dir="rtl"] .lecteur.panneau-ouvert .bouton-passer-intro { right: auto; left: calc(min(360px, 42%) + 36px); }

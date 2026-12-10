@@ -1,0 +1,64 @@
+/* Fiche d'un film / d'une série, lecteur plein écran */
+/* ---------- Fiche (Stremio : infos à gauche, panneau à droite) ---------- */
+.page-fiche { position: relative; height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) 420px; overflow: hidden; }
+.fiche-fond { position: absolute; inset: 0; background: var(--jaune) center / cover; }
+.fiche-voile { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(251, 240, 207, 0.97) 0%, rgba(251, 240, 207, 0.9) 45%, rgba(251, 240, 207, 0.55) 100%); }
+.fiche-gauche {
+  position: relative; z-index: 1; overflow-y: auto;
+  padding: 24px 40px 40px;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 14px;
+}
+.fiche-logo { max-width: 440px; max-height: 140px; object-fit: contain; object-position: left; margin-top: 10px; filter: drop-shadow(3px 3px 0 rgba(0, 0, 0, 0.3)); }
+.fiche-titre { font-size: 2.8rem; line-height: 1; text-shadow: 3px 3px 0 var(--jaune); }
+.fiche-logo + .fiche-titre { font-size: 1.3rem; text-shadow: none; }
+.fiche-resume { margin: 0; max-width: 680px; font-size: 1rem; line-height: 1.5; }
+.fiche-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+.fiche-panneau {
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column; gap: 12px;
+  background: var(--blanc); border-left: var(--bord);
+  padding: 18px; overflow-y: auto;
+}
+.panneau-entete { display: flex; align-items: center; justify-content: space-between; }
+.panneau-titre { font-size: 1.35rem; }
+.panneau-episodes, .panneau-sources { list-style: none; padding: 0 4px 6px 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.ligne-episode, .ligne-source {
+  width: 100%; display: flex; align-items: center; gap: 10px; text-align: left; cursor: pointer;
+  background: var(--blanc); color: var(--noir);
+  border: var(--bord); border-radius: 12px; box-shadow: var(--ombre-petite);
+  padding: 7px; font-family: "Fredoka", sans-serif;
+  transition: transform 0.08s;
+}
+.ligne-episode:hover, .ligne-source:hover { background: var(--jaune); transform: translate(-1px, -1px); }
+.ligne-episode img, .miniature-vide {
+  width: 104px; aspect-ratio: 16 / 9; flex: 0 0 auto; object-fit: cover;
+  border: 2px solid var(--noir); border-radius: 8px; background: var(--creme);
+  display: flex; align-items: center; justify-content: center; font-family: var(--titre); font-size: 1.3rem;
+}
+.ligne-episode.vu { background: var(--creme); }
+.ligne-episode-texte, .ligne-source-texte { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; font-size: 0.85rem; }
+.ligne-episode-texte strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ligne-source-texte span { white-space: pre-line; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; opacity: 0.8; }
+/* Filtre qualité des sources */
+.filtre-qualite { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 2px 0 4px; }
+.filtre-qualite-label { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.03em; }
+.filtre-qualite .selecteur { flex: 1 1 auto; min-width: 140px; }
+
+.ligne-source { padding: 10px; }
+.ligne-source-action {
+  flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--orange); border: 2px solid var(--noir);
+}
+
+/* ---------- Lecteur plein écran ---------- */
+.page-lecteur { position: fixed; inset: 0; z-index: 40; background: black; animation: apparait 0.2s ease-out; }
+.page-lecteur .lecteur { width: 100%; height: 100%; max-height: none; aspect-ratio: auto; border: none; border-radius: 0; box-shadow: none; }
+.lecteur-titre small { font-family: "Fredoka", sans-serif; font-size: 0.85rem; opacity: 0.85; }
+
+@media (max-width: 1100px) {
+  .page-fiche { grid-template-columns: minmax(0, 1fr) 340px; }
+  .barre-titre-marque { width: auto; }
+  .barre-titre-marque span { display: none; }
+}

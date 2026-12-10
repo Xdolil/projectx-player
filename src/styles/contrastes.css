@@ -1,0 +1,66 @@
+/* =====================================================================
+   Contrastes : lisibilité en mode clair ET en mode cinéma.
+   Couleurs vérifiées avec la formule WCAG (texte : rapport ≥ 4,5).
+   ===================================================================== */
+
+/* Couleurs de texte lisibles sur fond crème (mode clair) */
+:root {
+  --vert-texte: #0f7a40;    /* 5,3 sur crème (avant : 2,3) */
+  --rouge-texte: #c1121f;   /* 5,5 sur crème (avant : 4,1) */
+  --orange-texte: #a85500;  /* 5,2 sur crème (avant : 2,3) */
+}
+/* … et sur fond sombre (mode cinéma) */
+[data-theme="sombre"] {
+  --vert-texte: #3ddc84;
+  --rouge-texte: #ff6b75;   /* 6,7 sur fond sombre (avant : 3,9) */
+  --orange-texte: #ffb04d;
+}
+
+.ok-texte, .verdict.ok { color: var(--vert-texte); }
+.erreur-texte, .verdict.lourd, .carte-erreur { color: var(--rouge-texte); }
+.barre-titre-marque b { color: var(--orange-texte); }
+.pastille-mode.direct { background: #c1121f; } /* blanc sur rouge foncé : 6,2 */
+
+/* ---------------------------------------------------------------------
+   Logos des films (bannière, fiche) : ils sont souvent BLANCS ou NOIRS
+   sur fond transparent. Un blanc disparaît sur le crème, un noir dans le
+   noir. On les entoure d'un liseré qui contraste avec le fond du thème.
+   --------------------------------------------------------------------- */
+.banniere-logo,
+.fiche-logo {
+  filter:
+    drop-shadow(1px 0 0 rgba(0, 0, 0, 0.85)) drop-shadow(-1px 0 0 rgba(0, 0, 0, 0.85))
+    drop-shadow(0 1px 0 rgba(0, 0, 0, 0.85)) drop-shadow(0 -1px 0 rgba(0, 0, 0, 0.85))
+    drop-shadow(3px 3px 0 rgba(0, 0, 0, 0.35));
+}
+[data-theme="sombre"] .banniere-logo,
+[data-theme="sombre"] .fiche-logo {
+  filter:
+    drop-shadow(0 0 1px rgba(255, 255, 255, 0.9)) drop-shadow(0 0 1px rgba(255, 255, 255, 0.9))
+    drop-shadow(0 0 8px rgba(255, 255, 255, 0.35));
+}
+
+/* Logos des chaînes / fournisseurs : toujours sur une pastille claire */
+.chaine img, .panneau-ligne.compacte img, .fournisseur, .carte-addon-haut img { background: #ffffff; }
+
+/* Le logo ProjectX (noir) reste visible en mode cinéma */
+[data-theme="sombre"] .mascotte img,
+[data-theme="sombre"] .barre-titre-marque img { filter: invert(0.92) sepia(0.25); }
+
+/* Textes secondaires : jamais en dessous de 75 % d'opacité */
+.rangee-sous-titre, .carte-addon .version, .aide, .menu-info, .fenetre-details { opacity: 0.85; }
+
+/* Champs de saisie : bordure et texte visibles dans les deux thèmes */
+[data-theme="sombre"] .champ, [data-theme="sombre"] .selecteur { border-color: #4a4a5c; }
+[data-theme="sombre"] .champ::placeholder { color: #a7a2b8; }
+.champ::placeholder { color: #6b6257; }
+
+/* Bouton actif bien distinct dans les deux thèmes */
+[data-theme="sombre"] .bouton-blanc { border-color: #4a4a5c; }
+[data-theme="sombre"] .carte-affiche-image, [data-theme="sombre"] .ligne-source { border-color: #050507; }
+
+/* Focus clavier visible (accessibilité) */
+button:focus-visible, input:focus-visible, select:focus-visible, .chaine:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}

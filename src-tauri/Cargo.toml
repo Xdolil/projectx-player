@@ -1,0 +1,83 @@
+[package]
+name = "projectx-player"
+version = "0.1.0"
+description = "ProjectX Player : lecteur multimédia torrent, IPTV et addons Stremio"
+authors = ["ProjectX Player"]
+license = "MIT"
+edition = "2024"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+# The `_lib` suffix may seem redundant but it is necessary
+# to make the lib name unique and wouldn't conflict with the bin name.
+# This seems to be only an issue on Windows, see https://github.com/rust-lang/cargo/issues/8519
+name = "projectx_player_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+# Une seule copie de l'app à la fois (relancer l'app ramène la fenêtre déjà ouverte)
+tauri-plugin-single-instance = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Moteur torrent + serveur HTTP de streaming (le "guichet" sur le port 3030)
+librqbit = { version = "9.1.0", features = ["http-api", "tracing-subscriber-utils"] }
+# Sert à ouvrir le port 3030 (librqbit l'exige pour son serveur)
+librqbit-dualstack-sockets = "0.7"
+# Boîte à erreurs universelle
+anyhow = "1"
+# Le moteur asynchrone (on s'en sert pour le délai d'attente des torrents)
+tokio = { version = "1", features = ["time", "macros", "process", "net", "io-util", "sync"] }
+# Moteur vidéo : décodeurs Windows (GPU) + décodeurs Rust + son
+alhazen-core = "0.7.2"
+# Client HTTP pour le scraper (même version que celle de librqbit : pas de doublon)
+reqwest = { version = "0.13", features = ["json", "query"] }
+# Compression JPEG des images envoyées à l'interface (avec accélération SIMD)
+jpeg-encoder = { version = "0.7", features = ["simd"] }
+
+[dev-dependencies]
+# Pour écrire des tests asynchrones (#[tokio::test])
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+
+# Notre propre code, un peu optimisé même en dev : le code "générique" des
+# bibliothèques (comme l'encodeur JPEG) est compilé DANS notre crate.
+[profile.dev]
+opt-level = 1
+# Débogage léger : juste les numéros de ligne (assez pour lire une erreur).
+# Les infos complètes faisaient grossir le dossier target jusqu'à 34 Go.
+debug = "line-tables-only"
+
+# En mode dev, on optimise les bibliothèques (pas notre code) :
+# sinon le moteur torrent et les décodeurs vidéo sont beaucoup trop lents.
+[profile.dev.package."*"]
+opt-level = 2
+# Aucune info de débogage pour les bibliothèques : on ne les débogue jamais,
+# et c'est ce qui prenait le plus de place sur le disque.
+debug = false
+# Pas de vérifications de débogage dans les bibliothèques : elles ralentissaient
+# énormément les boucles de calcul (JPEG : 29 ms/image → quelques ms).
+debug-assertions = false
+overflow-checks = false
+# Le compresseur JPEG tourne pour chaque image affichée : optimisation maximale.
+[profile.dev.package.jpeg-encoder]
+opt-level = 3
+# Les décodeurs AV1 et VP9 en pur Rust : optimisation maximale (conseil d'alhazen).
+[profile.dev.package.rav1d]
+opt-level = 3
+[profile.dev.package.vp9-mt]
+opt-level = 3
+
+# Read the optimization guideline for more details: https://tauri.app/concept/size/#cargo-configuration
+[profile.release]
+# Le .exe final : le plus petit et le plus rapide possible.
+codegen-units = 1
+lto = true
+opt-level = 3
+panic = "abort"
+strip = true

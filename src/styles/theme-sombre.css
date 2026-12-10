@@ -1,0 +1,86 @@
+/* Mode cinéma (sombre) */
+/* =====================================================================
+   Mode cinéma (sombre) : on garde l'esprit cartoon (contours épais,
+   ombres décalées, jaune et orange), sur un fond de salle obscure.
+   Les variables de App.css sont redéfinies ici.
+   ===================================================================== */
+[data-theme="sombre"] {
+  --creme: #13131b;          /* fond de page */
+  --blanc: #1f1f2b;          /* cartes, champs */
+  --noir: #f4ecd4;           /* texte (crème clair) */
+  --trait: #050507;          /* contours */
+  --bord: 3px solid var(--trait);
+  --ombre: 5px 5px 0 #000;
+  --ombre-petite: 3px 3px 0 #000;
+  color-scheme: dark;
+  color: var(--noir);
+  background: var(--creme);
+}
+
+[data-theme="sombre"] .appli {
+  background-color: var(--creme);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1.2px, transparent 1.2px);
+}
+
+/* Texte foncé sur les boutons et pastilles colorés (jaune / orange) */
+[data-theme="sombre"] .bouton-orange,
+[data-theme="sombre"] .bouton-icone,
+[data-theme="sombre"] .pastille-note,
+[data-theme="sombre"] .pastille-badge,
+[data-theme="sombre"] .pastille.integre,
+[data-theme="sombre"] .pastille-genre,
+[data-theme="sombre"] .pastille-mode,
+[data-theme="sombre"] .bulle-osd,
+[data-theme="sombre"] .carte-lecture,
+[data-theme="sombre"] .ligne-source-action,
+[data-theme="sombre"] .ligne-episode:hover,
+[data-theme="sombre"] .ligne-source:hover,
+[data-theme="sombre"] .menu-ligne:hover,
+[data-theme="sombre"] .boutons-fenetre button:hover { color: #141414; }
+
+[data-theme="sombre"] .pastille-mode.stats { color: var(--noir); }
+[data-theme="sombre"] .ligne-source:hover .ligne-source-texte span, [data-theme="sombre"] .ligne-source:hover .verdict { color: #141414; }
+
+/* Barre de titre et menu latéral */
+[data-theme="sombre"] .barre-titre { background: #0c0c12; border-bottom-color: var(--trait); }
+[data-theme="sombre"] .recherche-globale { background: var(--blanc); }
+[data-theme="sombre"] .boutons-fenetre button { border-left-color: var(--trait); }
+[data-theme="sombre"] .barre-laterale { background: #0c0c12; border-right-color: var(--trait); }
+[data-theme="sombre"] .entree-menu:hover { background: rgba(255, 210, 31, 0.12); border-color: var(--jaune); }
+[data-theme="sombre"] .entree-menu.active { background: var(--jaune); color: #141414; border-color: var(--jaune); box-shadow: 3px 3px 0 #000; }
+
+/* Titres avec l'ombre jaune → ombre noire, plus lisible sur fond sombre */
+[data-theme="sombre"] .banniere-titre, [data-theme="sombre"] .fiche-titre { text-shadow: 3px 3px 0 #000; }
+
+/* Bannière et fiche : dégradé de salle obscure au lieu du crème */
+[data-theme="sombre"] .banniere { background: #0c0c12; }
+[data-theme="sombre"] .banniere-degrade {
+  background: linear-gradient(90deg, rgba(19, 19, 27, 0.97) 0%, rgba(19, 19, 27, 0.85) 34%, rgba(19, 19, 27, 0.15) 70%, transparent 100%);
+}
+[data-theme="sombre"] .fiche-voile {
+  background: linear-gradient(90deg, rgba(19, 19, 27, 0.97) 0%, rgba(19, 19, 27, 0.9) 45%, rgba(19, 19, 27, 0.6) 100%);
+}
+[data-theme="sombre"] .fiche-panneau { background: #171720; }
+
+/* Onglets */
+[data-theme="sombre"] .onglet { border-color: var(--trait); box-shadow: 2px 2px 0 #000; }
+[data-theme="sombre"] .onglet.actif { background: var(--jaune); color: #141414; }
+[data-theme="sombre"] .menu-ligne.actif { background: var(--jaune); color: #141414; }
+[data-theme="sombre"] .menu-onglets { background: #0c0c12; }
+
+/* Fenêtres */
+[data-theme="sombre"] .fenetre { background: var(--blanc); }
+[data-theme="sombre"] .voile { background: rgba(0, 0, 0, 0.7); }
+[data-theme="sombre"] .zone-depot { color: #141414; }
+
+/* Sections jaunes (anciennes pages) → bandeau sombre bordé de jaune */
+
+/* La mascotte (logo noir) devient claire pour rester visible */
+[data-theme="sombre"] .mascotte img, [data-theme="sombre"] .barre-titre-marque img { filter: invert(0.92) sepia(0.25); }
+
+/* Images de secours et fantômes */
+[data-theme="sombre"] .carte-affiche.fantome { border-color: rgba(255, 255, 255, 0.15); }
+[data-theme="sombre"] .carte-progression { background: #000; }
+[data-theme="sombre"] .jauge { background: #0c0c12; }
+[data-theme="sombre"] code { background: #0c0c12; }
+[data-theme="sombre"] .sans-image { color: var(--noir); }

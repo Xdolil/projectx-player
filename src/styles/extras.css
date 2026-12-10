@@ -1,0 +1,140 @@
+/* TMDB, bandes-annonces, test de connexion, RTL, chaînes */
+/* =====================================================================
+   Nouveautés : TMDB (casting, recos, où regarder), bandes-annonces,
+   test de connexion, ambilight, bouton thème, sources mortes, arabe (RTL)
+   ===================================================================== */
+
+/* ----- Bouton thème (barre de titre) ----- */
+.bouton-theme {
+  width: 38px; height: 38px; flex: 0 0 auto;
+  border: var(--bord); border-radius: 50%;
+  background: var(--jaune); box-shadow: var(--ombre-petite);
+  font-size: 1.05rem; cursor: pointer;
+  transition: transform 0.3s;
+}
+.bouton-theme:hover { transform: rotate(-20deg) scale(1.08); }
+
+/* ----- Accueil : bouton "Surprends-moi" sur la bannière ----- */
+.banniere-zone { position: relative; }
+.bouton-hasard { position: absolute; top: 40px; right: 52px; z-index: 2; transform: rotate(3deg); }
+.bouton-hasard:hover:not(:disabled) { transform: rotate(-3deg) scale(1.05); }
+
+/* ----- Fiche : TMDB ----- */
+.fiche-slogan { margin: -6px 0 0; font-style: italic; font-weight: 600; opacity: 0.85; }
+.fiche-realisation { margin: 0; font-size: 0.9rem; }
+.fiche-bloc { width: 100%; margin-top: 12px; }
+.fiche-bloc h3 { font-size: 1.3rem; margin-bottom: 10px; }
+
+.casting { display: flex; gap: 14px; overflow-x: auto; padding: 4px 4px 14px; scrollbar-width: thin; }
+.acteur { flex: 0 0 96px; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+.acteur img, .acteur-vide {
+  width: 84px; height: 84px; border-radius: 50%; object-fit: cover;
+  border: var(--bord); box-shadow: var(--ombre-petite); background: var(--jaune);
+  display: flex; align-items: center; justify-content: center; font-family: var(--titre); font-size: 2rem; color: #141414;
+}
+.acteur strong { font-size: 0.78rem; line-height: 1.15; }
+.acteur small { font-size: 0.72rem; opacity: 0.75; line-height: 1.1; }
+
+.recos { display: flex; gap: 14px; overflow-x: auto; padding: 4px 4px 16px; scrollbar-width: thin; }
+.reco {
+  flex: 0 0 120px; display: flex; flex-direction: column; gap: 3px; text-align: left;
+  background: none; border: none; padding: 0; cursor: pointer; color: var(--noir); font-family: "Fredoka", sans-serif;
+}
+.reco img, .reco > span {
+  width: 120px; aspect-ratio: 2 / 3; object-fit: cover;
+  border: var(--bord); border-radius: 12px; box-shadow: var(--ombre-petite); background: var(--blanc);
+  display: flex; align-items: center; justify-content: center; padding: 0; transition: transform 0.12s;
+}
+.reco:hover img { transform: rotate(-2deg) translateY(-3px); }
+.reco strong { font-size: 0.8rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 4px; }
+.reco small { font-size: 0.72rem; opacity: 0.75; }
+
+.fournisseurs { display: flex; gap: 18px; flex-wrap: wrap; }
+.groupe-fournisseurs { display: flex; flex-direction: column; gap: 6px; }
+.groupe-fournisseurs small { font-weight: 600; font-size: 0.78rem; }
+.groupe-fournisseurs > div { display: flex; gap: 8px; flex-wrap: wrap; }
+.fournisseur {
+  width: 46px; height: 46px; padding: 0; overflow: hidden; cursor: pointer;
+  border: var(--bord); border-radius: 12px; box-shadow: var(--ombre-petite); background: var(--blanc);
+  font-size: 0.6rem; color: var(--noir);
+}
+.fournisseur img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ----- Sources : pairs / sources mortes ----- */
+.ligne-source.morte { opacity: 0.55; }
+.ligne-source-infos { display: flex; gap: 10px; flex-wrap: wrap; }
+.note-secours {
+  margin: 0; font-size: 0.85rem; font-weight: 600;
+  background: var(--jaune); color: #141414; border: 2px solid #141414; border-radius: 10px; padding: 4px 10px;
+}
+
+/* ----- Bandes-annonces ----- */
+.fenetre-ba { width: min(1000px, 100%); padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.ba-entete { display: flex; align-items: center; gap: 10px; }
+.ba-entete h3 { font-size: 1.3rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ba-video { position: relative; aspect-ratio: 16 / 9; border: var(--bord); border-radius: 14px; overflow: hidden; background: #000; box-shadow: var(--ombre); }
+.ba-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.ba-liste { display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* ----- Test de connexion ----- */
+.fenetre-test { width: min(460px, 100%); padding: 24px 28px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.compteur-vitesse { display: flex; flex-direction: column; align-items: center; line-height: 1; }
+.compteur-vitesse strong { font-family: var(--titre); font-weight: 400; font-size: 4rem; color: var(--orange-fonce); text-shadow: 3px 3px 0 #000; }
+.compteur-vitesse span { font-weight: 600; font-size: 0.9rem; margin-top: 4px; }
+.paliers { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+.paliers li {
+  display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 0.9rem;
+  border: 2px solid var(--trait, #141414); border-radius: 10px; padding: 6px 10px; background: var(--blanc);
+}
+.paliers li span { width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; }
+.paliers li.ok span { background: var(--vert); }
+.paliers li.non span { background: var(--rouge); }
+.paliers li.non { opacity: 0.6; }
+.verdict-connexion { margin: 0; font-weight: 600; }
+
+/* ----- Ambilight (mode cinéma) : la couleur de l'image déborde dans les bandes noires ----- */
+[data-theme="sombre"] .page-lecteur .lecteur {
+  background: radial-gradient(ellipse at center, rgba(var(--ambiance), 0.6) 0%, rgba(var(--ambiance), 0.22) 42%, #000 78%);
+  transition: background 0.8s;
+}
+
+/* ----- Arabe : mise en page de droite à gauche ----- */
+[dir="rtl"] .barre-laterale { border-right: none; border-left: var(--bord); }
+[dir="rtl"] .fiche-panneau { border-left: none; border-right: var(--bord); }
+[dir="rtl"] .boutons-fenetre { direction: ltr; }
+[dir="rtl"] .banniere-contenu { left: auto; right: 40px; }
+[dir="rtl"] .banniere-degrade { transform: scaleX(-1); }
+[dir="rtl"] .fiche-voile { transform: scaleX(-1); }
+[dir="rtl"] .bouton-hasard { right: auto; left: 52px; }
+[dir="rtl"] .banniere-points { right: auto; left: 22px; }
+[dir="rtl"] .reco { text-align: right; }
+[dir="rtl"] .lecteur-controles, [dir="rtl"] .barre-temps { direction: ltr; }
+
+/* ----- Mes liens : liste de chaînes (IPTV) ----- */
+.liste-chaines { list-style: none; padding: 0; margin: 0 0 30px; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 8px; }
+.liste-chaines li { position: relative; }
+.chaine {
+  width: 100%; display: flex; align-items: center; gap: 10px; text-align: left; cursor: pointer;
+  font-family: "Fredoka", sans-serif; color: var(--noir);
+  background: var(--blanc); border: var(--bord); border-radius: 12px; box-shadow: var(--ombre-petite);
+  padding: 6px 10px 6px 8px;
+}
+.chaine:hover { background: var(--jaune); color: #141414; }
+.chaine-numero { width: 30px; text-align: right; font-family: var(--titre); font-size: 0.85rem; opacity: 0.6; }
+.chaine img, .chaine-logo-vide {
+  width: 40px; height: 40px; object-fit: contain; flex: 0 0 auto;
+  border-radius: 8px; background: #fff; display: flex; align-items: center; justify-content: center;
+}
+.chaine-texte { flex: 1; min-width: 0; display: flex; flex-direction: column; font-size: 0.85rem; }
+.chaine-texte strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chaine-texte small { opacity: 0.7; font-size: 0.72rem; }
+.chaine-lire { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--orange); border: 2px solid #141414; color: #141414; font-size: 0.75rem; }
+.chaine-supprimer {
+  position: absolute; top: -6px; right: -6px; width: 22px; height: 22px; border-radius: 50%;
+  border: 2px solid #141414; background: var(--blanc); color: var(--noir); font-size: 0.6rem; cursor: pointer;
+  opacity: 0; transition: opacity 0.15s;
+}
+.liste-chaines li:hover .chaine-supprimer { opacity: 1; }
+.ajout-liens { margin-top: 30px; }
+[dir="rtl"] .panneau-lecteur { right: auto; left: 14px; }
+[dir="rtl"] .reperes, [dir="rtl"] .bouton-passer-intro { right: auto; left: 24px; }

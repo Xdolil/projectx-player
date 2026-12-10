@@ -1,0 +1,86 @@
+/* Coquille : barre de titre, menu latéral, pages */
+/* =====================================================================
+   Structure de l'application (inspirée de Stremio + Streambert),
+   habillée avec le thème cartoon de ProjectX Player.
+   ===================================================================== */
+html,
+body,
+#root { height: 100%; overflow: hidden; }
+
+.appli {
+  height: 100vh;
+  display: flex; flex-direction: column;
+  background: var(--creme);
+  background-image: radial-gradient(rgba(0, 0, 0, 0.07) 1.2px, transparent 1.2px);
+  background-size: 18px 18px;
+}
+
+/* ---------- Barre de titre (fenêtre sans bordure Windows) ---------- */
+.barre-titre {
+  flex: 0 0 auto; height: 58px;
+  display: flex; align-items: center; gap: 16px;
+  padding-left: 14px;
+  background: var(--blanc);
+  border-bottom: var(--bord);
+  user-select: none;
+}
+.barre-titre-marque { display: flex; align-items: center; gap: 8px; width: 210px; font-family: var(--titre); font-size: 1.35rem; letter-spacing: 1px; }
+.barre-titre-marque img { width: 28px; height: 28px; }
+.barre-titre-marque b { font-weight: 400; color: var(--orange-fonce); }
+
+.recherche-globale {
+  flex: 1; max-width: 640px; margin: 0 auto;
+  display: flex; align-items: center; gap: 8px;
+  background: var(--creme);
+  border: var(--bord); border-radius: 999px;
+  padding: 3px 4px 3px 14px;
+  box-shadow: var(--ombre-petite);
+}
+.recherche-globale input {
+  flex: 1; min-width: 0; border: none; outline: none; background: transparent;
+  font-family: "Fredoka", sans-serif; font-size: 0.95rem; color: var(--noir);
+}
+.loupe { font-size: 0.9rem; }
+.bouton.mini { font-size: 0.8rem; padding: 6px 12px 3px; border-radius: 999px; box-shadow: 2px 2px 0 var(--noir); }
+.bouton-icone.mini { width: 32px; height: 32px; font-size: 0.85rem; border-radius: 999px; }
+
+.boutons-fenetre { display: flex; align-self: stretch; }
+.boutons-fenetre button {
+  width: 48px; border: none; border-left: 2px solid var(--noir);
+  background: transparent; cursor: pointer; font-size: 1rem; font-weight: 600; color: var(--noir);
+}
+.boutons-fenetre button:hover { background: var(--jaune); }
+.boutons-fenetre button.fermer:hover { background: var(--rouge); color: white; }
+
+/* ---------- Corps : menu + page ---------- */
+.appli-corps { flex: 1; display: flex; min-height: 0; }
+
+.barre-laterale {
+  flex: 0 0 92px;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  padding: 14px 0;
+  background: var(--jaune);
+  border-right: var(--bord);
+}
+.entree-menu {
+  width: 74px; padding: 8px 0 6px;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  background: transparent; border: 2px solid transparent; border-radius: 14px;
+  cursor: pointer; color: var(--noir);
+  font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 0.75rem;
+  transition: transform 0.08s;
+}
+.entree-menu:hover { background: rgba(255, 255, 255, 0.55); border-color: var(--noir); }
+.entree-menu.active { background: var(--noir); color: var(--jaune); border-color: var(--noir); box-shadow: 3px 3px 0 var(--blanc); transform: rotate(-2deg); }
+.entree-icone { font-size: 1.5rem; }
+.barre-laterale-bas { margin-top: auto; }
+
+.appli-page { flex: 1; min-width: 0; position: relative; overflow: hidden; animation: entree-page 0.2s ease-out; }
+@keyframes entree-page { from { opacity: 0; transform: translateY(6px); } }
+.page-defilante { height: 100%; overflow-y: auto; padding-bottom: 50px; }
+.page-padding { padding: 26px 32px 50px; }
+.titre-page { font-size: 2.6rem; margin-bottom: 18px; }
+.sous-titre-page { font-size: 1.5rem; margin: 30px 0 14px; }
+.aide-page { margin: -6px 0 16px; font-size: 0.9rem; }
+.vide.gauche { text-align: left; }
+.pastille.petit { font-size: 0.68rem; padding: 1px 7px; box-shadow: 1px 1px 0 var(--noir); vertical-align: middle; }

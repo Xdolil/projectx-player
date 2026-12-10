@@ -1,0 +1,148 @@
+/* Base : couleurs, boutons, mascotte, chargement */
+/* =====================================================================
+   ProjectX Player : thème "cartoon"
+   Fond crème, sections jaunes, gros contours noirs, ombres décalées.
+   ===================================================================== */
+:root {
+  --creme: #fbf0cf;
+  --jaune: #ffd21f;
+  --orange: #ff9f1c;
+  --orange-fonce: #f28500;
+  --noir: #141414;
+  --blanc: #fffdf5;
+  --rouge: #e63946;
+  --vert: #2fbf71;
+  --bord: 3px solid var(--noir);
+  --ombre: 5px 5px 0 var(--noir);
+  --ombre-petite: 3px 3px 0 var(--noir);
+  --titre: "Luckiest Guy", "Segoe UI Black", sans-serif;
+  font-family: "Fredoka", "Segoe UI", sans-serif;
+  color: var(--noir);
+  background: var(--creme);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+img { display: block; }
+
+/* Petits points en fond, comme une BD */
+
+h1,
+h2,
+h3 { font-family: var(--titre); font-weight: 400; letter-spacing: 1px; margin: 0; }
+
+/* ---------- Boutons ---------- */
+.bouton {
+  font-family: var(--titre);
+  font-size: 1.05rem;
+  letter-spacing: 1px;
+  padding: 10px 18px 7px;
+  border: var(--bord);
+  border-radius: 12px;
+  box-shadow: var(--ombre-petite);
+  cursor: pointer;
+  white-space: nowrap;
+  color: var(--noir);
+  transition: transform 0.08s, box-shadow 0.08s;
+}
+.bouton:hover:not(:disabled) { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--noir); }
+.bouton:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--noir); }
+.bouton:disabled { opacity: 0.5; cursor: default; }
+.bouton.petit { font-size: 0.9rem; padding: 8px 14px 5px; }
+.bouton-orange { background: var(--orange); }
+.bouton-orange:hover:not(:disabled) { background: var(--orange-fonce); }
+.bouton-blanc { background: var(--blanc); }
+.bouton-vert { background: var(--vert); color: #10141a; }
+
+/* ---------- Navigation ---------- */
+
+/* ---------- Accueil ---------- */
+
+.barre-recherche {
+  display: flex; gap: 8px; align-items: center;
+  max-width: 480px; margin: 0 auto;
+  background: var(--blanc);
+  border: var(--bord); border-radius: 12px;
+  padding: 5px 5px 5px 14px;
+  box-shadow: var(--ombre-petite);
+}
+.barre-recherche.large { max-width: 760px; }
+.barre-recherche input {
+  flex: 1; min-width: 0;
+  border: none; outline: none; background: transparent;
+  font-family: "Fredoka", sans-serif; font-size: 1rem; color: var(--noir);
+}
+
+.pastilles { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+.pastille {
+  font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 0.8rem;
+  background: var(--blanc);
+  border: 2px solid var(--noir); border-radius: 999px;
+  padding: 3px 10px;
+  box-shadow: 2px 2px 0 var(--noir);
+}
+
+/* ---------- Mascotte ---------- */
+.mascotte { position: relative; }
+.mascotte img { width: 100%; height: 100%; object-fit: contain; position: relative; z-index: 1; }
+.oeil {
+  position: absolute; z-index: 2;
+  width: 15%; aspect-ratio: 1;
+  background: white; border: 2px solid var(--noir); border-radius: 50%;
+}
+.pupille {
+  position: absolute; left: 50%; top: 50%;
+  width: 45%; aspect-ratio: 1;
+  background: var(--noir); border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+.ombre-sol {
+  position: absolute; left: 18%; right: 18%; bottom: -8%;
+  height: 10%; border-radius: 50%;
+  background: rgba(0, 0, 0, 0.18);
+}
+@keyframes rebond { 0%, 100% { translate: 0 0; } 50% { translate: 0 -14px; } }
+
+/* ---------- Sections ---------- */
+ /* la barre de nav ne cache pas le titre */
+
+.vide { text-align: center; }
+
+.chargement { display: flex; flex-direction: column; align-items: center; gap: 12px; font-family: var(--titre); }
+.spinner {
+  width: 40px; height: 40px; border-radius: 50%;
+  border: 4px solid var(--noir); border-top-color: var(--orange);
+  animation: tourne 0.8s linear infinite;
+}
+@keyframes tourne { to { transform: rotate(360deg); } }
+
+/* ---------- Cartes de films ---------- */
+
+/* ---------- Bibliothèque ---------- */
+.bibliotheque { list-style: none; padding: 0; display: grid; gap: 14px; }
+.ligne-torrent {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--blanc);
+  border: var(--bord); border-radius: 14px; box-shadow: var(--ombre-petite);
+  padding: 12px 14px;
+}
+.ligne-torrent-infos { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.ligne-torrent strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.details { font-size: 0.85rem; font-weight: 600; }
+.erreur-texte { color: var(--rouge); font-size: 0.85rem; }
+.jauge { height: 12px; background: var(--creme); border: 2px solid var(--noir); border-radius: 999px; overflow: hidden; }
+.jauge div { height: 100%; background: var(--orange); border-right: 2px solid var(--noir); transition: width 0.5s; }
+
+/* Icônes Icons8 : la forme de l'icône, peinte avec la couleur du texte */
+.icone {
+  display: inline-block; flex: none; vertical-align: middle; background-color: currentColor;
+  -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-position: center; mask-position: center;
+}
+/* Boutons qui portent une icône : bien centrée, et alignée avec le texte */
+.bouton-icone, .bouton-theme, .boutons-fenetre button { display: inline-grid; place-items: center; }
+.bouton-theme { color: #10141a; }
+.bouton:has(> .icone), .onglet:has(> .icone), h3:has(> .icone), strong:has(> .icone), .pastille:has(> .icone) {
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.entree-icone, .loupe { display: inline-flex; align-items: center; }

@@ -1,0 +1,65 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "ProjectX Player",
+  "version": "0.1.0",
+  "identifier": "com.raptoz.vortexplayer",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "ProjectX Player",
+        "width": 1360,
+        "height": 860,
+        "minWidth": 960,
+        "minHeight": 620,
+        "center": true,
+        "decorations": false
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis"
+    ],
+    "publisher": "ProjectX",
+    "copyright": "ProjectX Player — projet de fin d'études",
+    "category": "Video",
+    "shortDescription": "Lecteur multimédia : torrents, IPTV et addons Stremio",
+    "longDescription": "ProjectX Player lit les torrents en streaming, les chaînes IPTV (M3U) et les sources des addons compatibles Stremio, avec un cache modéré et le Garde-place qui laisse toujours 10 Go libres.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper",
+        "silent": true
+      },
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": [
+          "French",
+          "English",
+          "Spanish",
+          "Arabic"
+        ],
+        "displayLanguageSelector": true,
+        "compression": "lzma",
+        "installerIcon": "icons/icon.ico",
+        "startMenuFolder": "ProjectX Player"
+      }
+    }
+  }
+}
