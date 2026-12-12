@@ -8,3 +8,6 @@
 
 # Clés secrètes (TMDB…) : jamais dans Git
 /secrets/
+
+# Réglages Cargo propres à un PC (chemins locaux, ex. NASM) : à mettre dans ~/.cargo/config.toml
+/.cargo/

@@ -1,8 +1,0 @@
-# Configuration de Cargo propre à ce projet.
-#
-# alhazen utilise le décodeur AV1 "rav1d", qui a besoin de l'assembleur NASM
-# pour compiler son code rapide. NASM est installé (winget NASM.NASM) mais pas
-# dans le PATH : on indique ici où il se trouve.
-# ⚠ Sur un autre PC, adapte ce chemin (ou mets nasm dans le PATH et supprime ces lignes).
-[env]
-NASM = "C:\\Users\\Raptoz\\AppData\\Local\\bin\\NASM\\nasm.exe"

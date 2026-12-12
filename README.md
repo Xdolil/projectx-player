@@ -13,37 +13,13 @@ ProjectX Player is a Windows desktop app built with Rust, Tauri and React. It st
 
 It is free, open source under the MIT license, with no account, no ads and no bundled content.
 
-## Screenshots
+## Screenshot
 
-### Home
+![ProjectX Player home screen](docs/screenshots/home.png)
 
-![ProjectX Player home screen](docs/screenshots/01-home.png)
+*The Home screen in the cinema theme. Posters here are public-domain films from Internet Archive.*
 
-*Featured titles, Continue watching, and catalog rows from the add-ons you install.*
-
-### Discover
-
-![Discover screen](docs/screenshots/02-discover.png)
-
-*Browse movies and series from every installed catalog, with search and filters that work across add-ons.*
-
-### Add-ons
-
-![Add-ons screen](docs/screenshots/03-addons.png)
-
-*Paste any Stremio-compatible `manifest.json` URL. Installed add-ons can be removed at any time.*
-
-### My links and IPTV
-
-![My links screen](docs/screenshots/04-my-links.png)
-
-*Import an M3U playlist, open a local `.m3u` file, or add a single stream. Magnet links and direct video URLs work too.*
-
-### Settings
-
-![Settings screen](docs/screenshots/05-settings.png)
-
-*Language, theme, TMDB metadata, Space Guard, cache size, connection test, compressed rendering and ffmpeg.*
+**New here? Read the [user guide](docs/GUIDE.md):** install, add-ons, IPTV, player shortcuts, subtitles, settings and troubleshooting.
 
 ## Features
 
@@ -73,29 +49,8 @@ Windows 10 or 11, 64-bit. The installer downloads WebView2 if it is missing.
 
 1. Download the installer or the portable ZIP from the latest release.
 2. Installer: double-click the `.exe`. Portable: unzip the archive, then run `ProjectX Player.exe`.
-3. The app opens on the Home page. The first launch may offer a connection test.
+3. The app opens on the Home page. The first launch offers a connection test.
 4. The installer is not code-signed yet. If SmartScreen shows "Unknown publisher", click **More info**, then **Run anyway**. The build comes from this repository, and the release includes checksums.
-
-## Install an add-on
-
-![Add-ons screen](docs/screenshots/03-addons.png)
-
-1. Open **Add-ons** in the left sidebar.
-2. Copy a Stremio add-on manifest URL, for example Torrentio, AIOStreams or Comet.
-3. Paste the URL into the field at the top of the page.
-4. Click **+ INSTALLER** (Install). The add-on's catalogs and sources appear immediately.
-5. To remove an add-on, click **DÉSINSTALLER** (Uninstall) on its card.
-
-The app already includes Internet Archive, WatchHub, Cinemeta, OpenSubtitles v3 and MediaFusion.
-
-## Add an IPTV playlist
-
-![My links screen](docs/screenshots/04-my-links.png)
-
-1. Copy the M3U URL from your IPTV provider.
-2. Open **My links** in the left sidebar.
-3. Paste the URL into **IMPORTER UNE PLAYLIST M3U** (Import an M3U playlist). You can also paste the file contents or click **OPEN A .M3U FILE**.
-4. Click **IMPORTER** (Import). Channels arrive sorted by category.
 
 ## Update notifications
 
@@ -110,7 +65,7 @@ The check reads `https://api.github.com/repos/Xdolil/projectx-player/releases/la
 
 ## Build from source
 
-Requirements: Node.js 20+, Rust stable and WebView2.
+Requirements: Node.js 20+, Rust stable, WebView2 and [NASM](https://www.nasm.us) (for the AV1 decoder). Put NASM in your `PATH`, or set the `NASM` environment variable to `nasm.exe`.
 
 ```sh
 npm install
@@ -124,8 +79,9 @@ npm run installateur
 npm run portable
 ```
 
-ffmpeg is not bundled (about 200 MB). The app can install it with winget, or you can place `ffmpeg.exe` and `ffprobe.exe` next to the executable.
+Release builds read the TMDB key from the `PROJECTX_TMDB_CLE` environment variable or from `src-tauri/secrets/tmdb.cle` (ignored by Git).
 
+ffmpeg is not bundled (about 200 MB). The app can install it with winget, or you can place `ffmpeg.exe` and `ffprobe.exe` next to the executable.
 
 ## Security and signing
 

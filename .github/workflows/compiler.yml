@@ -23,6 +23,9 @@ jobs:
 
       - uses: dtolnay/rust-toolchain@stable
 
+      # NASM : nécessaire au décodeur AV1 (rav1d) d'alhazen.
+      - uses: ilammy/setup-nasm@v1
+
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: src-tauri
