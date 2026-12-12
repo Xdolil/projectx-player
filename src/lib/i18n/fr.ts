@@ -108,6 +108,11 @@ export const fr = {
   // En cas de bug : rappel pour vider le cache dans les réglages
   "bug.viderCache": "Un souci ? Si le problème persiste, vide le cache dans Réglages → Cache.",
   "reglages.viderCache": "🧹 VIDER LE CACHE",
+  // Mise à jour
+  "maj.titre": "Mise à jour disponible",
+  "maj.texte": "La version {version} est disponible. Télécharge-la depuis GitHub.",
+  "maj.telecharger": "Télécharger",
+  "maj.plusTard": "Plus tard",
 };
 
 export type Cles = keyof typeof fr;

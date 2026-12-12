@@ -1,6 +1,6 @@
 {
   "name": "projectx-player",
-  "description": "Lecteur multimédia Windows : torrents, IPTV et addons Stremio",
+  "description": "A fast, free Windows player for streaming torrents, IPTV playlists and Stremio-compatible add-ons.",
   "author": "Dolil",
   "private": true,
   "license": "MIT",

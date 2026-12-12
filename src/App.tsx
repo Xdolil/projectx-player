@@ -17,9 +17,11 @@ import { useSeries } from "./app/useSeries";
 import { useSources } from "./app/useSources";
 import BarreLaterale, { NomPage } from "./components/BarreLaterale";
 import BarreTitre from "./components/BarreTitre";
+import BanniereMiseAJour from "./components/BanniereMiseAJour";
 import FenetreDemarrage from "./components/FenetreDemarrage";
 import Mascotte from "./components/Mascotte";
 import { appliquerCache, appliquerReglages, chargerReglages, tamponDemarrageMo } from "./lib/reglages";
+import { chercherMiseAJour, ignorerMiseAJour, type MiseAJour } from "./lib/miseAJour";
 import TestConnexion from "./components/TestConnexion";
 import { useLangue } from "./lib/i18n";
 import { cle } from "./lib/stockage";
@@ -34,6 +36,7 @@ function App() {
   const langue = useLangue();
   useTheme();
   const [testConnexion, setTestConnexion] = useState(() => !localStorage.getItem(cle("test_fait")));
+  const [maj, setMaj] = useState<MiseAJour | null>(null);
   const [pile, setPile] = useState<Page[]>([{ nom: "accueil" }]); // pour le bouton "retour"
   const [versions, setVersions] = useState({ addons: 0, liens: 0 });
   const choixFichier = useRef<HTMLInputElement>(null);
@@ -57,6 +60,14 @@ function App() {
     appliquerReglages(chargerReglages());
     invoke("regler_prechargement", { megaOctets: tamponDemarrageMo() });
     appliquerCache(null).catch(() => {});
+  }, []);
+
+  // Vérifie GitHub Releases au démarrage, puis toutes les 6 h.
+  useEffect(() => {
+    const verifier = () => chercherMiseAJour().then((trouvee) => { if (trouvee) setMaj(trouvee); });
+    verifier();
+    const minuteur = window.setInterval(verifier, 6 * 60 * 60 * 1000);
+    return () => window.clearInterval(minuteur);
   }, []);
 
   const { enLecture, demarrage } = lecture;
@@ -100,6 +111,15 @@ function App() {
       {enLecture && <LecteurEnCours l={enLecture} lecture={lecture} series={series} />}
 
       {testConnexion && <TestConnexion onFermer={() => setTestConnexion(false)} />}
+      {maj && (
+        <BanniereMiseAJour
+          maj={maj}
+          onFermer={() => {
+            ignorerMiseAJour(maj.version);
+            setMaj(null);
+          }}
+        />
+      )}
       {glisse && (
         <div className="zone-depot">
           <Mascotte taille={160} />

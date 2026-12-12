@@ -202,5 +202,10 @@ export const en: Dictionnaire = {
  "lecteur.minuteurNuit": "Good night!", "lecteur.minuteurOff": "OFF",
  "lecteur.minuteurFinEpisode": "end of episode",
  "bug.viderCache": "A hiccup? If the problem persists, clear the cache in Settings → Cache.",
- "reglages.viderCache": "🧹 CLEAR CACHE"
+ "reglages.viderCache": "🧹 CLEAR CACHE",
+  // Updates
+  "maj.titre": "Update available",
+  "maj.texte": "Version {version} is available. Download it from GitHub.",
+  "maj.telecharger": "Download",
+  "maj.plusTard": "Later"
 };

@@ -172,5 +172,10 @@ export const ar: Dictionnaire = {
  "lecteur.minuteurNuit": "تصبح على خير!", "lecteur.minuteurOff": "إيقاف",
  "lecteur.minuteurFinEpisode": "نهاية الحلقة",
  "bug.viderCache": "مشكلة؟ إذا استمرت، امسح ذاكرة التخزين المؤقت في الإعدادات ← التخزين.",
- "reglages.viderCache": "🧹 مسح ذاكرة التخزين المؤقت"
+ "reglages.viderCache": "🧹 مسح ذاكرة التخزين المؤقت",
+  // التحديثات
+  "maj.titre": "تحديث متوفر",
+  "maj.texte": "الإصدار {version} متوفر. نزّله من GitHub.",
+  "maj.telecharger": "تنزيل",
+  "maj.plusTard": "لاحقًا"
 };

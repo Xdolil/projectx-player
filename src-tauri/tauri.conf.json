@@ -35,8 +35,8 @@
     "copyright": "© 2026 Dolil — ProjectX Player (MIT)",
     "licenseFile": "../LICENSE",
     "category": "Video",
-    "shortDescription": "Lecteur multimédia : torrents, IPTV et addons Stremio",
-    "longDescription": "ProjectX Player lit les torrents en streaming, les chaînes IPTV (M3U) et les sources des addons compatibles Stremio, avec un cache modéré et le Garde-place qui laisse toujours 10 Go libres.",
+    "shortDescription": "A fast, free Windows player for torrents, IPTV and Stremio add-ons",
+    "longDescription": "ProjectX Player streams torrents, plays IPTV/M3U channels and uses Stremio-compatible add-ons for catalogs, metadata and sources. A moderate cache and the Space Guard keep 10 GB free on your disk.",
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",

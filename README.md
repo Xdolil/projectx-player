@@ -1,55 +1,144 @@
-# ProjectX Player
+<div align="center">
+  <img src="public/logo.png" alt="ProjectX Player" width="96" />
+  <h1>ProjectX Player</h1>
+  <p><strong>A fast, free Windows player for streaming torrents, IPTV playlists and Stremio-compatible add-ons.</strong></p>
+  <p>
+    <a href="https://github.com/Xdolil/projectx-player/releases/latest"><img src="https://img.shields.io/github/v/release/Xdolil/projectx-player?style=flat-square" alt="Latest release" /></a>
+    <a href="LICENSE"><img src="https://img.shields.io/github/license/Xdolil/projectx-player?style=flat-square" alt="MIT license" /></a>
+    <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?style=flat-square" alt="Windows 10 and 11" />
+  </p>
+</div>
 
-Lecteur multimédia Windows : torrents en streaming, chaînes IPTV (M3U) et sources des
-addons compatibles Stremio. Cache modéré et Garde-place qui laisse toujours 10 Go libres.
+ProjectX Player is a Windows desktop app built with Rust, Tauri and React. It starts a movie while the torrent is still downloading, plays IPTV and M3U playlists, and uses Stremio-compatible add-ons for catalogs, metadata, subtitles and sources.
 
-Projet open source sous licence MIT, créé par **Dolil**.
+It is free, open source under the MIT license, with no account, no ads and no bundled content.
 
-## Télécharger
+## Screenshots
 
-Deux formats, construits depuis les mêmes sources :
+### Home
 
-- **Installateur** : `ProjectX Player_<version>_x64-setup.exe`
-  Installation pour l'utilisateur courant, sans droits administrateur.
-- **Portable** : `ProjectX-Player-<version>-portable.zip`
-  À décompresser où vous pouvez écrire (clé USB, Bureau…). Lancez `ProjectX Player.exe` :
-  les données restent dans `donnees/` à côté de l'exécutable.
+![ProjectX Player home screen](docs/screenshots/01-home.png)
 
-Windows 10/11 64 bits. WebView2 est déjà présent sur ces versions ; l'installateur le
-télécharge s'il manque.
+*Featured titles, Continue watching, and catalog rows from the add-ons you install.*
 
-### « Éditeur inconnu » / antivirus
+### Discover
 
-Sans certificat configuré, Windows affiche « Éditeur inconnu » et SmartScreen peut
-demander confirmation : ce n'est pas un virus. La signature et les précautions contre
-les faux positifs sont détaillées dans [docs/SIGNATURE.md](docs/SIGNATURE.md).
+![Discover screen](docs/screenshots/02-discover.png)
 
-## Développer
+*Browse movies and series from every installed catalog, with search and filters that work across add-ons.*
 
-Prérequis : Node 20+, Rust stable, WebView2.
+### Add-ons
+
+![Add-ons screen](docs/screenshots/03-addons.png)
+
+*Paste any Stremio-compatible `manifest.json` URL. Installed add-ons can be removed at any time.*
+
+### My links and IPTV
+
+![My links screen](docs/screenshots/04-my-links.png)
+
+*Import an M3U playlist, open a local `.m3u` file, or add a single stream. Magnet links and direct video URLs work too.*
+
+### Settings
+
+![Settings screen](docs/screenshots/05-settings.png)
+
+*Language, theme, TMDB metadata, Space Guard, cache size, connection test, compressed rendering and ffmpeg.*
+
+## Features
+
+- **Torrent streaming.** Playback starts before the download finishes, so there is no wait for the end of the file.
+- **IPTV and M3U.** Paste a playlist URL or open a local file. Channels are grouped by category and ready to zap.
+- **Stremio-compatible add-ons.** Install catalogs, metadata and source providers by pasting their manifest URL.
+- **TMDB metadata.** Translated overviews, cast, trailers and legal watch providers.
+- **Subtitles your way.** Size, color, background, font and delay, with OpenSubtitles support.
+- **Smooth 4K.** GPU decoding and frames prepared in parallel.
+- **Space Guard.** The cache shrinks automatically so 10 GB always stay free on your disk.
+- **Light and cinema themes.** A comic-book look by day and a dark movie-theater look at night.
+- **Four languages.** English, French, Spanish and Arabic (right to left).
+- **Portable mode.** Unzip it anywhere and keep your data next to the executable.
+
+## Download
+
+[**Get the latest release**](https://github.com/Xdolil/projectx-player/releases/latest)
+
+| Format | File | Notes |
+| --- | --- | --- |
+| Installer (recommended) | `ProjectX Player_<version>_x64-setup.exe` | Installs for the current user, no admin rights. Adds a Start menu shortcut. |
+| Portable | `ProjectX-Player-<version>-portable.zip` | Unzip anywhere you can write. Run `ProjectX Player.exe`. Data stays in the `donnees` folder next to the executable. |
+
+Windows 10 or 11, 64-bit. The installer downloads WebView2 if it is missing.
+
+## Install on Windows
+
+1. Download the installer or the portable ZIP from the latest release.
+2. Installer: double-click the `.exe`. Portable: unzip the archive, then run `ProjectX Player.exe`.
+3. The app opens on the Home page. The first launch may offer a connection test.
+4. The installer is not code-signed yet. If SmartScreen shows "Unknown publisher", click **More info**, then **Run anyway**. The build comes from this repository, and the release includes checksums.
+
+## Install an add-on
+
+![Add-ons screen](docs/screenshots/03-addons.png)
+
+1. Open **Add-ons** in the left sidebar.
+2. Copy a Stremio add-on manifest URL, for example Torrentio, AIOStreams or Comet.
+3. Paste the URL into the field at the top of the page.
+4. Click **+ INSTALLER** (Install). The add-on's catalogs and sources appear immediately.
+5. To remove an add-on, click **DÉSINSTALLER** (Uninstall) on its card.
+
+The app already includes Internet Archive, WatchHub, Cinemeta, OpenSubtitles v3 and MediaFusion.
+
+## Add an IPTV playlist
+
+![My links screen](docs/screenshots/04-my-links.png)
+
+1. Copy the M3U URL from your IPTV provider.
+2. Open **My links** in the left sidebar.
+3. Paste the URL into **IMPORTER UNE PLAYLIST M3U** (Import an M3U playlist). You can also paste the file contents or click **OPEN A .M3U FILE**.
+4. Click **IMPORTER** (Import). Channels arrive sorted by category.
+
+## Update notifications
+
+ProjectX Player checks the latest GitHub release at startup and every six hours. When the release is newer than the installed version, a small card appears in the bottom-right corner:
+
+- **Download** opens the release page, where you choose the installer or the portable ZIP.
+- **Later** hides that version so it is not shown again.
+- The app does not install updates silently.
+- Offline or rate-limited checks fail silently.
+
+The check reads `https://api.github.com/repos/Xdolil/projectx-player/releases/latest` and compares the release tag with the app version from `src-tauri/tauri.conf.json`.
+
+## Build from source
+
+Requirements: Node.js 20+, Rust stable and WebView2.
 
 ```sh
 npm install
 npm run tauri dev
 ```
 
-## Compiler
+Build the installer and the portable ZIP:
 
 ```sh
-npm run installateur   # installateur NSIS dans src-tauri/target/release/bundle/nsis/
-npm run portable       # .zip + SHA-256 dans dist-portable/
+npm run installateur
+npm run portable
 ```
 
-ffmpeg n'est pas embarqué (environ 200 Mo) : l'app propose de l'installer avec winget,
-ou vous pouvez déposer `ffmpeg.exe` / `ffprobe.exe` à côté du binaire.
+ffmpeg is not bundled (about 200 MB). The app can install it with winget, or you can place `ffmpeg.exe` and `ffprobe.exe` next to the executable.
 
-## Signature et publication
 
-Voir [docs/SIGNATURE.md](docs/SIGNATURE.md) : options gratuites (SignPath Foundation)
-et payantes (Azure Artifact Signing, certificat OV/EV), configuration Tauri et réduction
-des faux positifs. Le workflow [.github/workflows/compiler.yml](.github/workflows/compiler.yml)
-compile l'installateur et le portable à chaque release.
+## Security and signing
 
-## Licence
+Builds are currently unsigned, so Windows SmartScreen can show "Unknown publisher". This does not mean the file is malicious, but it does mean Windows cannot verify the publisher. The installer and portable ZIP are built by GitHub Actions from this repository. Release assets include a SHA-256 checksum where available.
 
-MIT — © 2026 Dolil. Voir [LICENSE](LICENSE).
+Code-signing options are documented in [docs/SIGNATURE.md](docs/SIGNATURE.md).
+
+## License
+
+MIT © 2026 Dolil. See [LICENSE](LICENSE).
+
+## Credits
+
+- Icons: [Icons8](https://icons8.com)
+- Metadata: [TMDB](https://www.themoviedb.org). This product uses the TMDB API but is not endorsed or certified by TMDB.
+- Built with [Rust](https://www.rust-lang.org), [Tauri](https://tauri.app) and [React](https://react.dev).

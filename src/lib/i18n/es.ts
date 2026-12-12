@@ -172,5 +172,10 @@ export const es: Dictionnaire = {
  "lecteur.minuteurNuit": "¡Buenas noches!", "lecteur.minuteurOff": "OFF",
  "lecteur.minuteurFinEpisode": "fin del episodio",
  "bug.viderCache": "¿Un problema? Si persiste, borra la caché en Ajustes → Caché.",
- "reglages.viderCache": "🧹 BORRAR CACHÉ"
+ "reglages.viderCache": "🧹 BORRAR CACHÉ",
+  // Actualizaciones
+  "maj.titre": "Actualización disponible",
+  "maj.texte": "La versión {version} ya está disponible. Descárgala desde GitHub.",
+  "maj.telecharger": "Descargar",
+  "maj.plusTard": "Más tarde"
 };

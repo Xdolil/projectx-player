@@ -119,3 +119,22 @@ code { background: var(--blanc); border: 2px solid var(--noir); border-radius: 6
 .barre-disque .liste, .legende-disque i.liste { background: var(--vert); }
 .legende-disque { list-style: none; margin: 0; padding: 0; font-size: 0.85rem; display: grid; gap: 3px; }
 .legende-disque i { display: inline-block; width: 11px; height: 11px; border: 2px solid var(--noir); border-radius: 3px; margin-inline-end: 6px; background: var(--blanc); vertical-align: -1px; }
+
+/* ----- Mise à jour disponible ----- */
+.banniere-maj {
+  position: fixed; inset-inline-end: 18px; inset-block-end: 18px; z-index: 70;
+  display: flex; align-items: flex-start; gap: 12px;
+  width: min(430px, calc(100vw - 36px)); padding: 16px;
+  background: var(--blanc); color: var(--noir);
+  border: var(--bord); border-radius: 16px; box-shadow: var(--ombre);
+}
+.banniere-maj-icone {
+  display: grid; place-items: center; flex: none; width: 42px; height: 42px;
+  background: var(--jaune); border: 2px solid var(--noir); border-radius: 12px; color: var(--noir);
+}
+.banniere-maj b { font-family: var(--titre); font-weight: 400; font-size: 1.1rem; letter-spacing: 0.5px; }
+.banniere-maj p { margin: 4px 0 12px; font-size: 0.9rem; }
+.banniere-maj-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 560px) {
+  .banniere-maj { inset-inline-end: 10px; inset-block-end: 10px; width: calc(100vw - 20px); }
+}
