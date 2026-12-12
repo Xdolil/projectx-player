@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 //! Les morceaux d'une fiche TMDB envoyés à l'interface.
 use super::*;
 

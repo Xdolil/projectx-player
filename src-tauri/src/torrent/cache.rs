@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 //! Le cache de streaming : nettoyage, pause des inactifs, statistiques.
 use super::*;
 

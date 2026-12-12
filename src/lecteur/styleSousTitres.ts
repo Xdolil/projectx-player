@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  styleSousTitres.ts : l'apparence des sous-titres, entièrement réglable
 //  (taille, couleur, contour, fond, opacité, position, police) et

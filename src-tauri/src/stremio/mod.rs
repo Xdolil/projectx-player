@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  stremio/ : le système d'addons, compatible avec les addons Stremio
 //

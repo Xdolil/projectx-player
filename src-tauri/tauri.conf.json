@@ -3,6 +3,7 @@
   "productName": "ProjectX Player",
   "version": "0.1.0",
   "identifier": "com.raptoz.vortexplayer",
+  "mainBinaryName": "ProjectX Player",
   "build": {
     "beforeDevCommand": "npm run dev",
     "devUrl": "http://localhost:1420",
@@ -30,8 +31,9 @@
     "targets": [
       "nsis"
     ],
-    "publisher": "ProjectX",
-    "copyright": "ProjectX Player — projet de fin d'études",
+    "publisher": "Dolil",
+    "copyright": "© 2026 Dolil — ProjectX Player (MIT)",
+    "licenseFile": "../LICENSE",
     "category": "Video",
     "shortDescription": "Lecteur multimédia : torrents, IPTV et addons Stremio",
     "longDescription": "ProjectX Player lit les torrents en streaming, les chaînes IPTV (M3U) et les sources des addons compatibles Stremio, avec un cache modéré et le Garde-place qui laisse toujours 10 Go libres.",

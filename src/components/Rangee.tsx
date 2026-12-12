@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  Rangee : une ligne d'affiches qui défile horizontalement (Accueil).
 // =====================================================================

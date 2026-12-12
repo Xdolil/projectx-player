@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  ListeAuto : la bibliothèque automatique dans « Ma bibliothèque ».
 //  Chaque affiche montre où en est le robot ; un clic lit le film prêt

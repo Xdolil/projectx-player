@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  useRaccourcis : les touches du clavier pendant la lecture.
 //  Les actions sont passées dans un objet "à jour" (ref) : l'écouteur

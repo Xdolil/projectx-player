@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  Banniere : le grand carrousel en haut de l'accueil (idée de Streambert).
 //  Il change de film toutes les 8 secondes ; les points permettent de choisir.

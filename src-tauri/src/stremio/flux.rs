@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 //! Les sources pour regarder (vidéo, torrent, Internet Archive) et leur lecture.
 use super::*;
 

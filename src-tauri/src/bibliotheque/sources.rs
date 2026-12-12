@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 //! Choisir et préparer une source pour la bibliothèque.
 use super::*;
 use crate::scraper::{MetadonneesArchive, choisir_video, client};

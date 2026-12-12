@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  MenuLecteur : le panneau ⚙ du lecteur, avec 4 onglets :
 //   SOUS-TITRES · STYLE (synchro + apparence) · AUDIO · QUALITÉ

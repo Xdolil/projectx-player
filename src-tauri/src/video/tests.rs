@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 use super::*;
 use std::time::Instant;
 

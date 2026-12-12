@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  PanneauLecteur : le panneau qui glisse à droite du lecteur
 //   - série : la liste des épisodes (par saison), l'épisode en cours en

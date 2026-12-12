@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  images.rs : préparer les images du lecteur pour l'interface
 //

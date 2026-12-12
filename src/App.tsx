@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  App : la coquille de ProjectX Player (structure de Stremio) :
 //   [ barre de titre + recherche                          ]

@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  useReperes : "Passer l'intro" et le générique, série par série
 //  (voir lib/reperes.ts), plus le zapping dans la playlist.

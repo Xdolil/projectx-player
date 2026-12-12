@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  rendu.ts : le petit moteur WebGL qui dessine les images du lecteur
 //  (utilisé dans le Worker images.worker.ts).

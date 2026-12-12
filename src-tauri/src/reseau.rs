@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  reseau.rs : mesurer la vitesse de la connexion Internet
 //

@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 //! Les commandes appelées par l'interface : démarrer, lister, supprimer, garder.
 use super::*;
 

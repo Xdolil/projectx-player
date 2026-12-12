@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  useSources : toutes les façons de lancer une vidéo
 //   torrent / magnet · film Archive.org · source d'addon (avec plan B)

@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 //! Les boutons du lecteur : infos, pause, position, volume, fermer, réglages.
 use super::*;
 

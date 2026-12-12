@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  Accueil (le "Board" de Stremio + la bannière de Streambert) :
 //   - la bannière des films à la une

@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 //! ffprobe : lire la liste des pistes (vidéo, audio, sous-titres).
 use super::*;
 

@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  useInterface : les petits comportements de l'interface du lecteur
 //   - la bulle d'information (« ⏩ +10 s », « 🔊 80 % »…), 1,1 seconde ;

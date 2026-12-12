@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  liens.ts : "Mes liens", tes propres liens de streaming et tes playlists
 //

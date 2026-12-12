@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  RangeeCatalogue : une rangée de l'accueil qui charge elle-même son
 //  catalogue (avec des cartes "fantômes" pendant le chargement).

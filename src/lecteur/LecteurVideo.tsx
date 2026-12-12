@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  LecteurVideo : le lecteur plein écran. Ce fichier ASSEMBLE les morceaux
 //  (hooks use…, BarreHaut, Controles, MenuLecteur, Panneau, Superpositions).

@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  i18n.ts : ProjectX Player en plusieurs langues
 //

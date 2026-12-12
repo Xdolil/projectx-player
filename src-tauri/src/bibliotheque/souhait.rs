@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 //! Un film de la liste (« souhait ») et où il en est.
 use super::*;
 

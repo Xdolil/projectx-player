@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 //! Le manifest d'un addon (son "CV") et ce qu'il sait faire.
 use super::*;
 

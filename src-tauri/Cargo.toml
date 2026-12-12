@@ -2,7 +2,7 @@
 name = "projectx-player"
 version = "0.1.0"
 description = "ProjectX Player : lecteur multimédia torrent, IPTV et addons Stremio"
-authors = ["ProjectX Player"]
+authors = ["Dolil"]
 license = "MIT"
 edition = "2024"
 

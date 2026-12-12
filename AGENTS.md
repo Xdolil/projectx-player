@@ -43,3 +43,13 @@ gives you structural context (callers, dependents, test coverage) that file sear
 3. Use `get_affected_flows_tool` to understand impact.
 4. Use `query_graph_tool` pattern="tests_for" to check coverage.
 <!-- /code-review-graph MCP tools -->
+
+## Revue de session : ponytail · unslop · EGM
+
+À chaque session, avant de proposer des modifications :
+
+1. **ponytail** (actif via `.opencode/opencode.json`) : relire le code touché et couper tout ce qui n'est pas nécessaire.
+2. **unslop** (`~/.claude/skills/unslop`) : auditer l'interface du site avant toute retouche visuelle (le thème cartoon reste voulu).
+3. **EGM** (`~/.config/opencode/egm/skills`) : comparer `README.md`, `docs/` et `LISEZ-MOI.md` au code réel.
+4. Relancer la revue d'optimisation (poids de page, requêtes, build) et signaler les écarts avant d'éditer.
+

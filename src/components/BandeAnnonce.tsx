@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  BandeAnnonce : regarde les bandes-annonces (YouTube) sans quitter l'app.
 //  Plusieurs vidéos ? On peut passer de l'une à l'autre.

@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  Superpositions : ce qui s'affiche par-dessus la vidéo
 //   sous-titres · carte "épisode suivant" · "passer l'intro" · aide.

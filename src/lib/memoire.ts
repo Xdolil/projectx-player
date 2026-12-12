@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  memoire.ts : ce que ProjectX Player retient entre deux lancements
 //   - l'historique de visionnage (pour "Continuer à regarder" et reprendre

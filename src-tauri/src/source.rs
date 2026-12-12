@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  source.rs : préparer une source avant de l'ouvrir
 //

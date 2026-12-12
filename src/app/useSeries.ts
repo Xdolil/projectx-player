@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  useSeries : les épisodes d'une série dans le lecteur
 //  (lancer un autre épisode, l'épisode suivant, le panneau de droite).

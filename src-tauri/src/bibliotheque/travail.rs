@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 //! Le robot de la bibliothèque : il tourne en fond, se réveille toutes les 5 s
 //! (ou quand on l'appelle), suit les téléchargements et lance le suivant.
 use super::*;

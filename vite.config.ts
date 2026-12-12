@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 // @ts-expect-error type error without @types/node package

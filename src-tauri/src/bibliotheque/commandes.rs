@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 //! Ce que l'interface peut demander à la bibliothèque automatique.
 use super::*;
 

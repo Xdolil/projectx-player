@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 //! Ouvrir une vidéo : directement avec alhazen, ou à travers ffmpeg.
 use super::*;
 

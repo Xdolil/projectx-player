@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 //! Ajouter un torrent, trouver la vidéo, précharger le début et la fin.
 use super::*;
 

@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  Fiche d'un film ou d'une série (mise en page de Stremio) :
 //   à gauche : titre, infos (enrichies par TMDB), actions, casting, recos ;
@@ -90,7 +91,11 @@ export default function Fiche({ apercu, onLire, onOuvrirFiche, onRetour }: Props
         <div className="fiche-actions">
           {!estSerie && (
             <button className="bouton bouton-orange" disabled={!f.premiere} onClick={() => f.premiere && lancer(f.premiere)}>
-              <Icone nom="play" taille={18} /> {f.premiere ? t("fiche.lire") : f.fluxTries === null ? t("fiche.recherche") : t("fiche.aucuneSource")}
+              <Icone nom="play" taille={18} /> {f.premiere
+                ? t("fiche.lire")
+                : f.fluxTries === null
+                  ? t("fiche.recherche")
+                  : f.fluxTries.length === 0 ? t("fiche.aucuneSource") : t("fiche.aucuneSourceFiltre")}
             </button>
           )}
           {!estSerie && <BoutonListe id={apercu.id} titre={nom} annee={meta?.annee ?? apercu.annee} affiche={meta?.affiche ?? apercu.affiche} />}

@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  useSousTitres : quels sous-titres afficher, et quand.
 //  Sources : pistes intégrées (via ffmpeg), addons (OpenSubtitles),

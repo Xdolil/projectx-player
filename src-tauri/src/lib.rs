@@ -1,9 +1,11 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  lib.rs : le "tableau électrique" de l'app. On y branche les modules
 //  et on dit à Tauri quelles commandes React a le droit d'appeler.
 // =====================================================================
 mod bibliotheque; // src/bibliotheque/ (dossier) : la bibliothèque automatique (liste + robot)
 mod images; //      src/images.rs      : préparation des images du lecteur (JPEG en parallèle)
+mod portable; //    src/portable.rs    : mode portable (données à côté du .exe)
 mod reseau; //      src/reseau.rs      : test de la vitesse de connexion
 mod scraper; //     src/scraper/ (dossier) : recherche de films (Internet Archive) + lecture hybride
 mod tmdb; //        src/tmdb/ (dossier) : themoviedb.org (traductions, casting, bandes-annonces…)
@@ -19,6 +21,14 @@ use tauri::Manager;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
+    // Mode portable : `portable.txt` à côté du .exe garde toutes les données
+    // dans `./donnees` (Tauri applique l'override au cache et au webview aussi).
+    let mut context = tauri::generate_context!();
+    if portable::actif() {
+        context.config_mut().app.app_directories_override =
+            Some(tauri::utils::config::AppDirectoriesOverride::Root("./donnees".into()));
+    }
+
     tauri::Builder::default()
         // Une seule copie de l'app : si on la relance, on ramène la fenêtre déjà ouverte
         // (deux copies = deux moteurs torrent qui se marchent dessus).
@@ -112,6 +122,6 @@ pub fn run() {
             bibliotheque::biblio_limite,
             bibliotheque::biblio_regler_limite,
         ])
-        .run(tauri::generate_context!())
+        .run(context)
         .expect("error while running tauri application");
 }

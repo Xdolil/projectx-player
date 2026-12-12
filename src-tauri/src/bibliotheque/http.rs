@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 //! Téléchargement direct (Internet Archive) : repris là où il s'était arrêté
 //! (en-tête HTTP « Range »), bridé au débit choisi, et arrêté pendant la lecture.
 use super::*;

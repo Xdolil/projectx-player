@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  Bibliotheque : la liste des torrents (cache de streaming + gardés).
 //  On redemande la liste à Rust toutes les 2 secondes.

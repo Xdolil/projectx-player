@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  serveur.rs : le mini serveur HTTP local de ProjectX Player
 //

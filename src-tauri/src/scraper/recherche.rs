@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 //! La recherche de films libres sur Internet Archive.
 use super::*;
 

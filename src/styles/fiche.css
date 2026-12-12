@@ -1,3 +1,4 @@
+/* © 2026 Dolil — ProjectX Player (MIT) */
 /* Fiche d'un film / d'une série, lecteur plein écran */
 /* ---------- Fiche (Stremio : infos à gauche, panneau à droite) ---------- */
 .page-fiche { position: relative; height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) 420px; overflow: hidden; }
@@ -40,10 +41,11 @@
 .ligne-episode-texte, .ligne-source-texte { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; font-size: 0.85rem; }
 .ligne-episode-texte strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ligne-source-texte span { white-space: pre-line; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; opacity: 0.8; }
-/* Filtre qualité des sources */
-.filtre-qualite { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 2px 0 4px; }
-.filtre-qualite-label { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.03em; }
-.filtre-qualite .selecteur { flex: 1 1 auto; min-width: 140px; }
+/* Filtres qualité + langue des sources */
+.filtres-sources { display: flex; flex-direction: column; gap: 2px; }
+.filtre-source { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 2px 0 4px; }
+.filtre-source-label { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.03em; }
+.filtre-source .selecteur { flex: 1 1 auto; min-width: 140px; }
 
 .ligne-source { padding: 10px; }
 .ligne-source-action {

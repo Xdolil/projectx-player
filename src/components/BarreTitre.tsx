@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  BarreTitre : la barre du haut (la fenêtre n'a plus celle de Windows).
 //  On peut la saisir pour déplacer la fenêtre (data-tauri-drag-region).

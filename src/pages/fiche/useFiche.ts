@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  useFiche : les données d'une fiche (Cinemeta, TMDB, sources) et le
 //  classement des sources (mortes à la fin ; connexion lente : fluides d'abord).
@@ -6,6 +7,8 @@ import { useEffect, useMemo, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { meilleureSource, minutesDe, modeLentActif, resolutionDe, seedersDe, verdict } from "../../lib/connexion";
 import { langue } from "../../lib/i18n";
+import { languesDisponibles, passeFiltreLangue } from "../../lib/langues";
+import type { LangueFiltre } from "../../lib/langues";
 import { passeFiltreQualite, qualitesDisponibles } from "../../lib/qualite";
 import type { QualiteFiltre } from "../../lib/qualite";
 import type { Flux, Meta, MetaApercu, Video } from "../../lib/stremio";
@@ -20,6 +23,8 @@ export function useFiche(apercu: MetaApercu) {
   const [erreur, setErreur] = useState("");
   // Filtre qualité des sources ("toutes", une hauteur, ou "inconnue").
   const [qualiteFiltre, setQualiteFiltre] = useState<QualiteFiltre>("toutes");
+  // Filtre langue des sources ("toutes", un code langue, ou "inconnue").
+  const [langueFiltre, setLangueFiltre] = useState<LangueFiltre>("toutes");
   const estSerie = apercu.type === "series";
 
   useEffect(() => {
@@ -46,8 +51,9 @@ export function useFiche(apercu: MetaApercu) {
   useEffect(() => {
     if (!idSources) return;
     setFlux(null);
-    // Nouveau film / nouvel épisode : on repart à « toutes les qualités » (rien bloqué sur le premier).
+    // Nouveau film / nouvel épisode : on repart à « toutes les qualités » et « toutes les langues ».
     setQualiteFiltre("toutes");
+    setLangueFiltre("toutes");
     invoke<Flux[]>("flux_stremio", { sorte: apercu.type, id: idSources, nom: meta?.nom ?? apercu.nom, annee: meta?.annee ?? apercu.annee })
       .then(setFlux)
       .catch((e) => setErreur(String(e)));
@@ -76,20 +82,28 @@ export function useFiche(apercu: MetaApercu) {
 
   const saisons = useMemo(() => [...new Set((meta?.videos ?? []).map((v) => v.saison ?? 0))].filter((s) => s > 0).sort((a, b) => a - b), [meta]);
 
-  // Qualités réellement disponibles + liste filtrée (filtre qualité).
+  // Qualités et langues réellement disponibles + liste filtrée (les deux filtres se combinent).
   const qualites = useMemo(() => qualitesDisponibles(fluxTries ?? []), [fluxTries]);
-  // Si le filtre choisi n'existe plus (nouvelles sources), on retombe sur « toutes ».
+  const langues = useMemo(() => languesDisponibles(fluxTries ?? []), [fluxTries]);
+  // Si un filtre choisi n'existe plus (nouvelles sources), on retombe sur « toutes ».
   const filtreQualite: QualiteFiltre =
     qualiteFiltre === "toutes" || qualites.some((q) => q.cle === String(qualiteFiltre)) ? qualiteFiltre : "toutes";
-  const fluxFiltres = useMemo(() => (fluxTries ?? []).filter((x) => passeFiltreQualite(x, filtreQualite)), [fluxTries, filtreQualite]);
+  const filtreLangue: LangueFiltre =
+    langueFiltre === "toutes" || langues.some((l) => l.cle === langueFiltre) ? langueFiltre : "toutes";
+  const fluxFiltres = useMemo(
+    () => (fluxTries ?? []).filter((x) => passeFiltreQualite(x, filtreQualite) && passeFiltreLangue(x, filtreLangue)),
+    [fluxTries, filtreQualite, filtreLangue],
+  );
 
   return {
     meta, tmdb, saison, setSaison, episode, setEpisode, erreur, setErreur, estSerie, minutes, lent, saisons,
     fluxTries,
-    // Filtre qualité
-    qualitesDisponibles: qualites, qualiteFiltre: filtreQualite, setQualiteFiltre, fluxFiltres,
+    // Filtres qualité + langue
+    qualitesDisponibles: qualites, qualiteFiltre: filtreQualite, setQualiteFiltre,
+    languesDisponibles: langues, langueFiltre: filtreLangue, setLangueFiltre,
+    fluxFiltres,
     episodes: (meta?.videos ?? []).filter((v) => (v.saison ?? 0) === saison),
-    premiere: flux ? meilleureSource(fluxFiltres.length ? fluxFiltres : fluxTries ?? flux, minutes) : undefined,
+    premiere: flux ? meilleureSource(fluxFiltres, minutes) : undefined,
   };
 }
 

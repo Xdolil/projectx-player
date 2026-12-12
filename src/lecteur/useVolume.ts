@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  useVolume : le volume, réactif et retenu d'une vidéo à l'autre.
 //

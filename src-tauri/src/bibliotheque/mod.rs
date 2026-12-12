@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  bibliotheque/ : la bibliothèque automatique (l'idée de Radarr, en
 //  version intégrée et légère).

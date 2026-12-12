@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  TestConnexion : mesure la connexion et dit clairement à l'utilisateur
 //  ce qu'il peut regarder (SD, HD, Full HD, 4K). Proposé au premier

@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 //! Les sous-titres proposés par les addons (OpenSubtitles…) et les fichiers .srt.
 use super::*;
 

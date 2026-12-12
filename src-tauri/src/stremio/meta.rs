@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 //! La fiche détaillée d'un film ou d'une série (avec ses épisodes).
 use super::*;
 

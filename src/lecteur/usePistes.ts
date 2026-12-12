@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  usePistes : le contenu du menu ⚙ (pistes audio, qualités…) et les
 //  changements de piste. Un seul changement à la fois ("occupe") : les

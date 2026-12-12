@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  qualite.ts : la qualité (résolution) d'une source et le filtre par
 //  qualité de la liste des sources d'un film ou d'une série.

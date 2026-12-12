@@ -22,8 +22,15 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
-# Added by code-review-graph
+# Ajouté par code-review-graph
 .code-review-graph/
+
+# Sorties de la version portable
+dist-portable/
+
+# Configuration de signature locale (empreinte du certificat)
+signature.json
+src-tauri/tauri.signature.json
 
 # Copie de sauvegarde locale (doublon du projet)
 VortexPlayer/

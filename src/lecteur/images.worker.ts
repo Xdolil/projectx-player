@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  images.worker.ts : le dessin des images du lecteur, HORS du fil
 //  principal de l'interface (conseil des forums Chromium/WebCodecs).

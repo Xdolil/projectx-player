@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 //! La clé TMDB officielle, cachée dans le programme par build.rs.
 //! Elle n'existe en clair qu'en mémoire, le temps d'un appel à TMDB,
 //! et n'est JAMAIS envoyée à l'interface.

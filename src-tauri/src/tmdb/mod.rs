@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  tmdb/ : la connexion à The Movie Database (themoviedb.org)
 //

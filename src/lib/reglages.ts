@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  reglages.ts : les réglages gardés dans l'app (localStorage) et envoyés
 //  à Rust au démarrage et à chaque changement.

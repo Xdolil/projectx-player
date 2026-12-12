@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  BoutonListe : « ⭐ MA LISTE » dans la fiche d'un film. Le film part
 //  dans la bibliothèque automatique et se télécharge tout seul.

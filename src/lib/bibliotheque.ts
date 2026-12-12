@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  bibliotheque.ts : parler au robot de la bibliothèque automatique
 //  (src-tauri/src/bibliotheque/). Films seulement.

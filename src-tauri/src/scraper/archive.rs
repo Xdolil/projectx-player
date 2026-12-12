@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 //! Lire un film d'Internet Archive (torrent si possible, sinon vidéo directe).
 use super::*;
 

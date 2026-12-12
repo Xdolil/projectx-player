@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  Icone : les icônes Icons8 (style « iOS Filled », https://icons8.com).
 //  Les PNG sont DANS l'app (src/assets/icones) : rien à télécharger, ça

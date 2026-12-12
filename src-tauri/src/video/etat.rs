@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 //! La boîte du lecteur : la lecture en cours, le son, la taille des images.
 use super::*;
 

@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 //! Les arguments de ffmpeg et l'envoi du flux recompressé au lecteur.
 use super::*;
 

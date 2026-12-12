@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 //! Choisir l'audio, la qualité et les sous-titres intégrés.
 use super::*;
 

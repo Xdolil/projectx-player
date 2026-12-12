@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // Français : la langue de référence (une clé absente ailleurs retombe ici).
 export const fr = {
   // Menu
@@ -28,8 +29,12 @@ export const fr = {
   "fiche.abonnement": "Abonnement", "fiche.location": "Location", "fiche.achat": "Achat", "fiche.gratuitTv": "Gratuit",
   "fiche.lent": "🐢 Mode connexion lente : les sources qui passent sans coupure sont en tête.",
   "fiche.seeders": "pairs", "fiche.morte": "morte ?",
-  // Filtre qualité des sources
+  // Filtres qualité + langue des sources
   "fiche.qualite": "Qualité", "fiche.toutesQualites": "Toutes les qualités", "fiche.qualiteInconnue": "Qualité inconnue",
+  "fiche.langue": "Langue", "fiche.toutesLangues": "Toutes les langues", "fiche.langueInconnue": "Langue inconnue",
+  "fiche.aucuneSourceFiltre": "Aucune source pour ces filtres.",
+  "langue.vf": "VF (français)", "langue.vostfr": "VOSTFR (sous-titres français)",
+  "langue.multi": "MULTI (plusieurs langues)", "langue.vo": "VO (version originale)",
   // Démarrage
   "demarrage.connexion": "Connexion…", "demarrage.pairs": "Recherche des pairs…", "demarrage.listeFichiers": "on demande la liste des fichiers au réseau",
   "demarrage.prechargement": "Préchargement du film…", "demarrage.secours": "Source morte : essai de la source suivante",

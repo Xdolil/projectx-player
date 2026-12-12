@@ -1,5 +1,7 @@
 {
   "name": "projectx-player",
+  "description": "Lecteur multimédia Windows : torrents, IPTV et addons Stremio",
+  "author": "Dolil",
   "private": true,
   "license": "MIT",
   "version": "0.1.0",
@@ -10,7 +12,8 @@
     "preview": "vite preview",
     "tauri": "tauri",
     "nettoyer": "cargo clean --manifest-path src-tauri/Cargo.toml",
-    "installateur": "tauri build --bundles nsis"
+    "installateur": "tauri build --bundles nsis",
+    "portable": "tauri build --no-bundle && node scripts/portable.mjs"
   },
   "dependencies": {
     "@fontsource/fredoka": "^5.3.0",

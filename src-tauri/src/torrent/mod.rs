@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  torrent/ : l'usine à torrents (librqbit) + le guichet HTTP
 //

@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  stockage.rs : le « Garde-place » — l'app ne remplit jamais ton disque.
 //

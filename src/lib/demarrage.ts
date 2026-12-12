@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  demarrage.ts : appeler une commande Rust qui démarre une lecture en
 //  recevant ses nouvelles en direct (recherche des pairs, préchargement).

@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  Bibliothèque : continuer à regarder, ma liste automatique, favoris, torrents
 //  (le cache de streaming, et ceux qu'on a choisi de garder).

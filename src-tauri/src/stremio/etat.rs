@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 //! La boîte des addons installés : chargement, sauvegarde, ajout, suppression.
 use super::*;
 

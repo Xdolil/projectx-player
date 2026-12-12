@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  useMinuteur : le minuteur de sommeil.
 //   - préréglages (15 / 30 / 45 / 60 / 90 min, fin de l'épisode) ;

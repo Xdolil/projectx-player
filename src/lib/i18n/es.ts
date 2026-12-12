@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // Español
 import type { Dictionnaire } from "./fr";
 
@@ -65,6 +66,14 @@ export const es: Dictionnaire = {
  "fiche.qualite": "Calidad",
  "fiche.toutesQualites": "Todas las calidades",
  "fiche.qualiteInconnue": "Calidad desconocida",
+ "fiche.langue": "Idioma",
+ "fiche.toutesLangues": "Todos los idiomas",
+ "fiche.langueInconnue": "Idioma desconocido",
+ "fiche.aucuneSourceFiltre": "Ninguna fuente para estos filtros.",
+ "langue.vf": "Audio francés (VF)",
+ "langue.vostfr": "Original + subtítulos en francés (VOSTFR)",
+ "langue.multi": "MULTI (varios idiomas)",
+ "langue.vo": "Versión original (VO)",
  "demarrage.pairs": "Buscando pares…",
  "demarrage.prechargement": "Precargando la película…",
  "demarrage.secours": "Fuente muerta: probando la siguiente",

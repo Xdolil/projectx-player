@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  AlerteConnexion : prévient AVANT que le film ne coupe.
 //   🐢 lente    : on reçoit moins vite que ce que le film demande

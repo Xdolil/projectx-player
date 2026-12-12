@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 //! La boîte des torrents : la session, ceux qu'on garde, la date d'utilisation.
 use super::*;
 

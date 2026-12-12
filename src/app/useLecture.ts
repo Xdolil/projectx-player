@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  useLecture : la vidéo en cours et la fenêtre de démarrage.
 //   lire()     → ouvre le lecteur sur une adresse prête ;

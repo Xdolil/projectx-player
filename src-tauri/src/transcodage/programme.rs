@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 //! Trouver ffmpeg / ffprobe, et proposer de l'installer s'il manque.
 //!
 //! ffmpeg n'est PAS mis dans l'installateur (il pèse plus de 200 Mo) : seuls

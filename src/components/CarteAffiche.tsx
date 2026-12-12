@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  CarteAffiche : une affiche cliquable (film, série, film d'Archive.org).
 //  Au survol : un gros bouton ▶. En bas : la progression si déjà commencé.

@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  useGlisserDeposer : un fichier lâché n'importe où sur la fenêtre
 //   .srt / .vtt (pendant la lecture) → sous-titres

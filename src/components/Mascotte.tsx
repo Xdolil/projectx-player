@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  Mascotte : le logo ProjectX Player avec deux yeux qui suivent la souris.
 // =====================================================================

@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  build.rs : lancé par Cargo AVANT de compiler l'app.
 //

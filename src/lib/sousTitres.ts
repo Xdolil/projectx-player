@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  sousTitres.ts : lire les fichiers de sous-titres (SRT et WebVTT)
 //  et trouver la phrase à afficher à un instant donné.

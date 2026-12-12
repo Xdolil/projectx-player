@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  transcodage/ : ffmpeg au service du lecteur (comme le serveur Stremio)
 //

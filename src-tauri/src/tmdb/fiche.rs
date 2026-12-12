@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 //! Construire la fiche complète d'un film / d'une série depuis TMDB.
 use super::*;
 

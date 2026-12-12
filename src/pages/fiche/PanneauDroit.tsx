@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  PanneauDroit : à droite de la fiche (comme Stremio) — les épisodes
 //  (séries), puis les sources avec leurs pairs et leur débit.
@@ -6,6 +7,7 @@ import { useMemo } from "react";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { seedersDe, verdict } from "../../lib/connexion";
 import { langue, t } from "../../lib/i18n";
+import { labelLangue } from "../../lib/langues";
 import { lireHistorique } from "../../lib/memoire";
 import { labelQualite } from "../../lib/qualite";
 import type { QualiteFiltre } from "../../lib/qualite";
@@ -64,25 +66,45 @@ export default function PanneauDroit({ f, onLancer }: { f: DonneesFiche; onLance
             <p className="vide">{t("fiche.aucuneSourceTexte")}</p>
           ) : (
             <>
-              {/* Filtre qualité : qualités réellement disponibles pour ce film / cet épisode. */}
-              {f.qualitesDisponibles.length > 0 && (
-                <div className="filtre-qualite">
-                  <label className="filtre-qualite-label" htmlFor="filtre-qualite">{t("fiche.qualite")}</label>
-                  <select
-                    id="filtre-qualite"
-                    className="selecteur"
-                    value={f.qualiteFiltre === "toutes" ? "toutes" : String(f.qualiteFiltre)}
-                    onChange={(e) => f.setQualiteFiltre(choixQualite(e.currentTarget.value))}
-                  >
-                    <option value="toutes">{t("fiche.toutesQualites")}</option>
-                    {f.qualitesDisponibles.map((q) => (
-                      <option key={q.cle} value={q.cle}>{labelQualite(q.hauteur)} ({q.nombre})</option>
-                    ))}
-                  </select>
-                </div>
-              )}
+              {/* Filtres qualité + langue : uniquement les valeurs réellement disponibles. */}
+              <div className="filtres-sources">
+                {f.qualitesDisponibles.length > 0 && (
+                  <div className="filtre-source">
+                    <label className="filtre-source-label" htmlFor="filtre-qualite">{t("fiche.qualite")}</label>
+                    <select
+                      id="filtre-qualite"
+                      className="selecteur"
+                      value={f.qualiteFiltre === "toutes" ? "toutes" : String(f.qualiteFiltre)}
+                      onChange={(e) => f.setQualiteFiltre(choixQualite(e.currentTarget.value))}
+                    >
+                      <option value="toutes">{t("fiche.toutesQualites")}</option>
+                      {f.qualitesDisponibles.map((q) => (
+                        <option key={q.cle} value={q.cle}>{labelQualite(q.hauteur)} · {q.nombre}</option>
+                      ))}
+                    </select>
+                  </div>
+                )}
+                {/* La langue n'est proposée que si au moins une source l'indique. */}
+                {f.languesDisponibles.some((l) => l.code !== null) && (
+                  <div className="filtre-source">
+                    <label className="filtre-source-label" htmlFor="filtre-langue">{t("fiche.langue")}</label>
+                    <select
+                      id="filtre-langue"
+                      className="selecteur"
+                      value={f.langueFiltre}
+                      onChange={(e) => f.setLangueFiltre(e.currentTarget.value)}
+                    >
+                      <option value="toutes">{t("fiche.toutesLangues")}</option>
+                      {f.languesDisponibles.map((l) => (
+                        <option key={l.cle} value={l.cle}>{labelLangue(l.code)} · {l.nombre}</option>
+                      ))}
+                    </select>
+                  </div>
+                )}
+              </div>
               <ul className="panneau-sources">
                 {f.lent && <p className="info-lent">{t("fiche.lent")}</p>}
+                {f.fluxFiltres.length === 0 && <p className="vide">{t("decouvrir.rien")}</p>}
                 {f.fluxFiltres.map((x, i) => {
                   const v = verdict(x, f.minutes);
                   const seeders = seedersDe(`${x.nom} ${x.titre}`);

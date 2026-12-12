@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // العربية (من اليمين إلى اليسار)
 import type { Dictionnaire } from "./fr";
 
@@ -65,6 +66,14 @@ export const ar: Dictionnaire = {
  "fiche.qualite": "الجودة",
  "fiche.toutesQualites": "كل الجودات",
  "fiche.qualiteInconnue": "جودة غير معروفة",
+ "fiche.langue": "اللغة",
+ "fiche.toutesLangues": "كل اللغات",
+ "fiche.langueInconnue": "لغة غير معروفة",
+ "fiche.aucuneSourceFiltre": "لا يوجد مصدر لهذه الفلاتر.",
+ "langue.vf": "صوت فرنسي (VF)",
+ "langue.vostfr": "النسخة الأصلية مع ترجمة فرنسية (VOSTFR)",
+ "langue.multi": "متعدد اللغات (MULTI)",
+ "langue.vo": "النسخة الأصلية (VO)",
  "demarrage.pairs": "البحث عن النظراء…",
  "demarrage.prechargement": "تحميل مسبق للفيلم…",
  "demarrage.secours": "مصدر ميت: تجربة المصدر التالي",

@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 //! Le moteur librqbit, le guichet de streaming et la lecture des liens.
 use super::*;
 

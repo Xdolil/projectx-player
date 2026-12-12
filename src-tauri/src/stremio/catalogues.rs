@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 //! Les catalogues (rangées d'affiches) et la recherche dans tous les addons.
 use super::*;
 

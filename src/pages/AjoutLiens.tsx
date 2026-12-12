@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  AjoutLiens : ajouter un lien à la main, ou importer une playlist M3U
 //  (par son adresse ou en collant son contenu).

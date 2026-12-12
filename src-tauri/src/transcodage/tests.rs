@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 use super::*;
 use alhazen_core::{Player, PlayerConfig, Source, VideoFrame, audio::AudioOutputConfig};
 use std::time::Instant;

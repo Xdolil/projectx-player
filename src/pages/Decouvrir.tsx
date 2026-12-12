@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  Découvrir (comme Stremio) : on choisit le type, le catalogue et le
 //  genre, et on parcourt toute la grille d'affiches.

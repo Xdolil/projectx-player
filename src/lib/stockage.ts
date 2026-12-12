@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  stockage.ts : les noms des données gardées par l'app (localStorage)
 //

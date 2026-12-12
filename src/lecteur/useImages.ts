@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  useImages : branche le Worker de dessin sur la zone vidéo.
 //

@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  video/ : le moteur vidéo (alhazen) et ses commandes
 //

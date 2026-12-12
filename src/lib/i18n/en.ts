@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // English — langue principale (une clé absente retombe sur l'anglais puis le français).
 import type { Dictionnaire } from "./fr";
 
@@ -69,6 +70,14 @@ export const en: Dictionnaire = {
  "fiche.qualite": "Quality",
  "fiche.toutesQualites": "All qualities",
  "fiche.qualiteInconnue": "Unknown quality",
+ "fiche.langue": "Language",
+ "fiche.toutesLangues": "All languages",
+ "fiche.langueInconnue": "Unknown language",
+ "fiche.aucuneSourceFiltre": "No source for these filters.",
+ "langue.vf": "French audio (VF)",
+ "langue.vostfr": "Original + French subtitles (VOSTFR)",
+ "langue.multi": "MULTI (several languages)",
+ "langue.vo": "Original version (VO)",
  "demarrage.connexion": "Connecting…",
  "demarrage.pairs": "Looking for peers…",
  "demarrage.listeFichiers": "asking the network for the file list",

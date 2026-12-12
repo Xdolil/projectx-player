@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  useInfos : ouvre la vidéo et suit son état (position, durée…).
 //   - ouverture au montage, fermeture au démontage ;

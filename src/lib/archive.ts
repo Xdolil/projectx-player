@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  archive.ts : un film gratuit d'Internet Archive (ce que renvoie la
 //  commande Rust `rechercher_films`, voir scraper.rs).

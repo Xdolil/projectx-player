@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  Addons : installer / retirer des addons compatibles Stremio.
 //  On colle l'adresse du manifest (…/manifest.json) d'un addon.

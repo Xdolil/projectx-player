@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  FenetreDemarrage : la fenêtre qui montre ce qui se passe pendant qu'un
 //  torrent démarre (recherche des pairs → préchargement → lecture).

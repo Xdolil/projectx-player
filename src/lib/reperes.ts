@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  reperes.ts : "Passer l'intro" et le générique de fin, série par série
 //

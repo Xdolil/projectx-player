@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  ListeLiens : les liens d'une playlist, en liste compacte (pratique
 //  pour des centaines de chaînes IPTV) ou en grille.

@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  LecteurEnCours : le lecteur plein écran, branché sur la vidéo en cours
 //  (historique, sous-titres, épisode suivant, panneau de droite).

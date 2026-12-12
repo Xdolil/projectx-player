@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  Mes liens : tes propres liens de streaming (vidéo HTTP, HLS .m3u8,
 //  chaînes IPTV, magnet, .torrent) et tes playlists M3U.

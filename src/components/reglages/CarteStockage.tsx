@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  CarteStockage : le « Garde-place » — qui prend quoi sur le disque.
 //  L'app garde toujours 10 Go libres : le cache rétrécit tout seul et

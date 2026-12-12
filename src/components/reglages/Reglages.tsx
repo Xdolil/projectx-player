@@ -1,3 +1,4 @@
+// © 2026 Dolil — ProjectX Player (MIT)
 // =====================================================================
 //  Reglages : la page des réglages (une carte par sujet, chacune dans
 //  son fichier). La logique est dans lib/reglages.ts.
@@ -20,6 +21,7 @@ export default function Reglages({ onTesterConnexion }: { onTesterConnexion: () 
       {/* Licence gratuite d'Icons8 : un lien vers leur site est obligatoire. */}
       <p className="aide credits">
         Icônes : <button className="lien" onClick={() => openUrl("https://icons8.com")}>Icons8</button>
+        <br />© 2026 Dolil — ProjectX Player · MIT
       </p>
     </div>
   );
