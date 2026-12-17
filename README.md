@@ -79,8 +79,6 @@ npm run installateur
 npm run portable
 ```
 
-Release builds read the TMDB key from the `PROJECTX_TMDB_CLE` environment variable or from `src-tauri/secrets/tmdb.cle` (ignored by Git).
-
 ffmpeg is not bundled (about 200 MB). The app can install it with winget, or you can place `ffmpeg.exe` and `ffprobe.exe` next to the executable.
 
 ## Security and signing
