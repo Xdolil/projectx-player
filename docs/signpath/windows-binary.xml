@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- © 2026 Dolil — ProjectX Player (MIT)
+     SignPath artifact configuration for the application executable.
+     Suggested slug: windows-binary (GitHub variable SIGNPATH_BINARY_ARTIFACT_CONFIGURATION_SLUG).
+     The GitHub artifact is a ZIP containing ProjectX-Player.exe at its root. -->
+<artifact-configuration xmlns="http://signpath.io/artifact-configuration/v1">
+  <parameters>
+    <parameter name="version" required="true" />
+  </parameters>
+  <zip-file>
+    <pe-file
+      path="ProjectX-Player.exe"
+      product-name="ProjectX Player"
+      product-version="${version}"
+      file-version="${version}">
+      <authenticode-sign hash-algorithm="sha256" />
+    </pe-file>
+  </zip-file>
+</artifact-configuration>

@@ -1,122 +1,134 @@
-# Signature Windows : sortir de « Éditeur inconnu »
+# Windows code signing
 
-## Ce que la signature change (et ne change pas)
+ProjectX Player targets free code signing through the [SignPath Foundation](https://signpath.org).
+The release workflow in [`.github/workflows/compiler.yml`](../.github/workflows/compiler.yml) already contains the
+SignPath integration. Signing stays disabled until the project is approved and the GitHub configuration
+described below exists.
 
-- Un `.exe` non signé déclenche SmartScreen (« Windows a protégé votre PC ») et, pour un
-  nouvel éditeur, souvent un antivirus. La signature prouve qui publie le fichier et
-  supprime « Éditeur inconnu ».
-- Elle **ne garantit pas** zéro détection : la réputation se construit dans le temps, avec
-  le **même certificat** et des binaires stables. Un lecteur de torrents peut en plus être
-  classé « PUA » par certains antivirus, même signé.
-- Un certificat auto-signé ne sert à rien : Windows ne lui fait pas confiance.
-- La signature est nominative. Avec le certificat gratuit de SignPath Foundation, l'éditeur
-  affiché est **SignPath Foundation**, pas Dolil. Pour afficher « Dolil », il faut un
-  certificat OV/EV à son nom ou une validation d'identité Azure au nom de Dolil.
+## What signing changes
 
-## Ce qui est déjà configuré
+- An unsigned `.exe` triggers SmartScreen ("Windows protected your PC") and, for a new publisher, often
+  antivirus warnings. A signature proves who published the file and removes "Unknown publisher".
+- It does **not** guarantee zero detections: reputation builds over time, with the **same certificate** and
+  stable binaries. A torrent player can still be flagged as a PUA by some antivirus products, even when signed.
+- A self-signed certificate is useless: Windows does not trust it.
+- The SignPath Foundation certificate is issued to **SignPath Foundation**, not Dolil. Windows shows
+  **SignPath Foundation** as the publisher. Showing "Dolil" requires an OV/EV certificate in that name or
+  Azure Artifact Signing identity validation.
 
-- `bundle.publisher = "Dolil"` → champ **CompanyName** du `.exe` (visible dans
-  Propriétés → Détails).
-- `bundle.copyright`, licence MIT incluse dans l'installateur (`licenseFile`).
-- `mainBinaryName = "ProjectX Player"` → le binaire s'appelle `ProjectX Player.exe`.
-- NSIS en installation par utilisateur (pas d'UAC), compression LZMA, 4 langues.
-- Profil release déjà optimisé : `lto`, `codegen-units = 1`, `strip`, `panic = "abort"`.
-- Version portable : voir `npm run portable` et `scripts/portable.mjs`.
+## What is already configured
 
-## Option 1 — SignPath Foundation (gratuit, open source)
+- `bundle.publisher = "Dolil"` and `bundle.copyright` in `src-tauri/tauri.conf.json`.
+- NSIS per-user installation (no UAC), LZMA compression, four languages.
+- Portable build script: `scripts/portable.mjs` (`npm run portable`).
+- GitHub Actions release workflow that builds the executable, the installer and the portable ZIP, generates
+  SHA-256 checksums and creates the GitHub release on tags.
+- SignPath artifact configurations:
+  - [docs/signpath/windows-binary.xml](signpath/windows-binary.xml) for the application executable;
+  - [docs/signpath/windows-installer.xml](signpath/windows-installer.xml) for the NSIS installer.
+- The required public policy page: [docs/CODE_SIGNING_POLICY.md](CODE_SIGNING_POLICY.md).
 
-SignPath signe les projets open source via son propre certificat. Conditions principales
-(voir <https://signpath.org/terms>) :
+## Option 1 — SignPath Foundation (configured in CI)
 
-- licence OSI (MIT convient), dépôt **public**, projet maintenu, déjà publié et documenté ;
-- aucun malware/PUP, pas de composant propriétaire ;
-- MFA sur GitHub et SignPath, rôles auteur/relecteur/approbateur, approbation manuelle
-  de chaque release ;
-- binaires construits depuis les sources dans la CI (pas de build local envoyé) ;
-- page « Code signing policy » sur la page d'accueil du projet ;
-- réputation vérifiable : un projet tout neuf peut être refusé, et un lecteur de torrents
-  peut être examiné de près.
+SignPath signs open-source projects with its own certificate. Main conditions (see
+<https://signpath.org/terms>):
 
-Étapes :
+- OSI-approved license (MIT works), public repository, maintained project, already released and documented;
+- no malware/PUP and no proprietary components;
+- MFA on GitHub and SignPath, clear author/reviewer/approver roles, manual approval for every signing request;
+- binaries built from source in CI (all jobs on GitHub-hosted runners for OSS projects);
+- a "Code signing policy" page on the project home page;
+- verifiable reputation: a brand-new project can be rejected, and a torrent player may be reviewed closely.
 
-1. Publier le dépôt sur GitHub en public (licence MIT, README, releases).
-2. Créer la page de politique de signature avec la phrase imposée :
-   « Free code signing provided by SignPath.io, certificate by SignPath Foundation »,
-   les rôles de l'équipe et la politique de confidentialité.
-3. Demander l'accès : <https://signpath.org/apply>.
-4. Dans SignPath, connecter le dépôt GitHub, créer le projet, la politique de signature
-   (`release-signing`) et la configuration d'artefacts (installateur NSIS + zip portable).
-5. Ajouter dans GitHub : secret `SIGNPATH_API_TOKEN`, variable
-   `SIGNPATH_ORGANIZATION_ID`.
-6. Dans le workflow, envoyer l'artefact non signé puis le faire signer :
+Because the project must already be released in the form to be signed, the first release (0.1.0) may have to
+go out unsigned while the application is pending. Once approved, subsequent releases are signed automatically
+by the workflow.
 
-```yaml
-- uses: actions/upload-artifact@v4
-  id: a-signer
-  with:
-    name: projectx-non-signe
-    path: |
-      src-tauri/target/release/bundle/nsis/*.exe
-      dist-portable/*/ProjectX Player.exe
+### How the workflow signs
 
-- uses: signpath/github-action-submit-signing-request@v1
-  with:
-    api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
-    organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
-    project-slug: projectx-player
-    signing-policy-slug: release-signing
-    github-artifact-id: ${{ steps.a-signer.outputs.artifact-id }}
-    output-artifact-directory: signe
-```
+When the GitHub variable `SIGNPATH_ORGANIZATION_ID` is set, the workflow switches from the unsigned path to
+two SignPath signing requests:
 
-Le workflow fourni (`.github/workflows/compiler.yml`) compile déjà l'installateur et le
-portable ; il reste à ajouter ces deux étapes après l'upload. SignPath remplace les
-fichiers listés dans la configuration d'artefacts : pour le portable, faire signer le
-`.exe` puis reconstruire le zip (`Compress-Archive`), car on ne signe pas un zip.
+1. Build `ProjectX Player.exe` without bundling (`tauri build --no-bundle --no-sign`), mark it with the NSIS
+   bundle-type marker, upload it and submit the first signing request (`windows-binary`).
+2. Verify the Authenticode signature, restore the signed executable, build the portable ZIP from it, then
+   build the NSIS installer from the signed executable with
+   `tauri bundle --bundles nsis --no-sign --no-binary-patching`. The workflow verifies that the signed
+   executable was not modified while bundling.
+3. Upload the installer and submit the second signing request (`windows-installer`).
+4. Verify the installer signature, write `.sha256` checksums for both the installer and the portable ZIP,
+   publish the workflow artifact and, on a `v*` tag, create the GitHub release.
 
-## Option 2 — Azure Artifact Signing (ex-Trusted Signing)
+Both requests require manual approval in SignPath. Each PE file is checked against the product name
+`ProjectX Player` and the release version through the metadata restrictions in the artifact configuration XML.
 
-Environ 10 $/mois (5 000 signatures), certificat géré par Microsoft.
+### Setup checklist
 
-- Public Trust : organisations aux États-Unis, Canada, UE, Royaume-Uni, Australie,
-  Nouvelle-Zélande, Japon, Corée du Sud, Singapour, Suisse, Norvège, Israël.
-  **Particuliers : États-Unis ou Canada uniquement.** En France, il faut donc une
-  structure (SIREN, etc.) pour un particulier.
-- Mise en place : abonnement Azure, identité validée (1 à 30 jours ouvrés), profil de
-  certificat Public Trust. Voir
+1. Publish a release of the project on GitHub (unsigned 0.1.0 is acceptable for the application).
+2. Apply at <https://signpath.org/apply> with the repository URL and the code signing policy page URL.
+3. After approval, install the SignPath GitHub App and link the repository to the SignPath project.
+4. Create the project (`projectx-player`), the signing policy (`release-signing`) with manual approval, and
+   the two artifact configurations from `docs/signpath/windows-binary.xml` and
+   `docs/signpath/windows-installer.xml` (`windows-binary` and `windows-installer`).
+5. Add the GitHub secret and variables:
+
+   | Name | Kind | Value |
+   | --- | --- | --- |
+   | `SIGNPATH_API_TOKEN` | Secret | SignPath REST API token for a user with submitter permissions |
+   | `SIGNPATH_ORGANIZATION_ID` | Variable | SignPath organization ID — also enables signing in the workflow |
+   | `SIGNPATH_PROJECT_SLUG` | Variable (optional) | Defaults to `projectx-player` |
+   | `SIGNPATH_SIGNING_POLICY_SLUG` | Variable (optional) | Defaults to `release-signing` |
+   | `SIGNPATH_BINARY_ARTIFACT_CONFIGURATION_SLUG` | Variable (optional) | Defaults to `windows-binary` |
+   | `SIGNPATH_INSTALLER_ARTIFACT_CONFIGURATION_SLUG` | Variable (optional) | Defaults to `windows-installer` |
+
+6. Test with a tag or a manual `workflow_dispatch` run. Confirm both SignPath requests are approved, both
+   Authenticode checks pass (publisher **SignPath Foundation**) and the release assets contain the signed
+   installer, the portable ZIP and both `.sha256` files.
+
+If SignPath changes a slug or asks for a different certificate subject, adjust the variables or the check in
+the workflow accordingly.
+
+## Option 2 — Azure Artifact Signing (formerly Trusted Signing)
+
+About $10/month (5,000 signatures), certificate managed by Microsoft.
+
+- Public Trust: organizations in the United States, Canada, the EU, the United Kingdom, Australia, New Zealand,
+  Japan, South Korea, Singapore, Switzerland, Norway and Israel. **Individuals: United States or Canada only.**
+  In France, an individual therefore needs a registered structure (SIREN, etc.).
+- Setup: Azure subscription, validated identity (1–30 business days), Public Trust certificate profile. See
   <https://learn.microsoft.com/en-us/azure/artifact-signing/quickstart>.
 
-Tauri intègre l'outil officiel (recommandé par la doc Tauri) :
+Tauri supports the official tool through `bundle.windows.signCommand`:
 
 ```sh
 cargo install artifact-signing-cli
 ```
 
-Variables `AZURE_CLIENT_ID`, `AZURE_CLIENT_SECRET`, `AZURE_TENANT_ID`, puis :
+Set `AZURE_CLIENT_ID`, `AZURE_CLIENT_SECRET` and `AZURE_TENANT_ID`, then configure:
 
 ```json
 "bundle": {
   "windows": {
-    "signCommand": "artifact-signing-cli -e https://weu.codesigning.azure.net -a MonCompte -c MonProfil -d ProjectX-Player %1"
+    "signCommand": "artifact-signing-cli -e https://weu.codesigning.azure.net -a MyAccount -c MyProfile -d ProjectX-Player %1"
   }
 }
 ```
 
-## Option 3 — Certificat OV/EV classique
+## Option 3 — Classic OV/EV certificate
 
-Acheté chez une autorité de certification (Certum, SSL.com, DigiCert, Sectigo…).
-Compter plusieurs centaines d'euros par an ; l'EV est plus cher et nécessite souvent un
-token matériel. L'OV suffit pour supprimer « Éditeur inconnu ».
+Buy one from a certificate authority (Certum, SSL.com, DigiCert, Sectigo, etc.). Expect several hundred euros
+per year; EV is more expensive and usually requires a hardware token. OV is enough to remove "Unknown
+publisher".
 
-1. Faire vérifier l'identité (personne physique ou société).
-2. Installer le certificat dans le magasin Windows (ou brancher le token).
-3. Renseigner l'empreinte dans une config locale, jamais dans le dépôt :
+1. Validate your identity (individual or company).
+2. Install the certificate in the Windows store (or plug in the token).
+3. Put the thumbprint in a local config file that is never committed:
 
 ```json
 {
   "bundle": {
     "windows": {
-      "certificateThumbprint": "EMPREINTE_SHA1",
+      "certificateThumbprint": "SHA1_THUMBPRINT",
       "digestAlgorithm": "sha256",
       "timestampUrl": "http://timestamp.digicert.com",
       "tsp": true
@@ -126,67 +138,71 @@ token matériel. L'OV suffit pour supprimer « Éditeur inconnu ».
 ```
 
 ```sh
-# fichier ignoré par Git : src-tauri/tauri.signature.json
+# Git-ignored file: src-tauri/tauri.signature.json
 npm run tauri build -- --bundles nsis --config src-tauri/tauri.signature.json
 ```
 
-`signtool` vient du Windows SDK. Tauri signe alors le `.exe` de l'app et l'installateur.
-Le certificat doit rester le même d'une version à l'autre pour construire la réputation.
+`signtool` comes from the Windows SDK. Tauri then signs the app executable and the installer. Keep the same
+certificate across versions to build reputation.
 
-## Signer aussi le `.exe` portable
+## Signing the portable executable locally
 
-Tauri signe les binaires pendant le packaging puis **restaure le binaire non signé** dans
-`target/release`. Le zip portable doit donc être signé explicitement. `scripts/portable.mjs`
-le fait si `PROJECTX_SIGN_CMD` est défini (`%1` = chemin du `.exe` à signer) :
+Tauri signs binaries during packaging and then **restores the unsigned binary** in `target/release`.
+`scripts/portable.mjs` signs the portable executable when `PROJECTX_SIGN_CMD` is set (`%1` is the path of the
+`.exe` to sign):
 
 ```powershell
-# Certificat dans le magasin Windows
-$env:PROJECTX_SIGN_CMD = 'signtool sign /fd SHA256 /tr http://timestamp.digicert.com /td sha256 /sha1 EMPREINTE "%1"'
+# Certificate in the Windows certificate store
+$env:PROJECTX_SIGN_CMD = 'signtool sign /fd SHA256 /tr http://timestamp.digicert.com /td sha256 /sha1 THUMBPRINT "%1"'
 
-# Ou Azure Artifact Signing
-$env:PROJECTX_SIGN_CMD = 'artifact-signing-cli -e https://weu.codesigning.azure.net -a MonCompte -c MonProfil -d ProjectX-Player "%1"'
+# Or Azure Artifact Signing
+$env:PROJECTX_SIGN_CMD = 'artifact-signing-cli -e https://weu.codesigning.azure.net -a MyAccount -c MyProfile -d ProjectX-Player "%1"'
 
 npm run portable
 ```
 
-Sans cette variable, le script affiche un avertissement et produit un portable non signé.
-Le `.sha256` est généré après la signature, donc il correspond au zip publié.
+Without `PROJECTX_SIGN_CMD`, the script warns and produces an unsigned portable ZIP. The CI instead passes
+`PROJECTX_PORTABLE_EXE` to package the already signed executable downloaded from SignPath. The `.sha256` file
+is always generated after signing, so it matches the published ZIP. The workflow generates the installer
+`.sha256` the same way.
 
-Vérifier :
+Verify a signature:
 
 ```powershell
 Get-AuthenticodeSignature "dist-portable\ProjectX-Player-0.1.0-portable\ProjectX Player.exe" |
   Format-List Status, SignerCertificate
 ```
 
-## Réduire les faux positifs antivirus
+## Reducing antivirus false positives
 
-- Signer **l'installateur et le portable**, avec le même certificat et les mêmes
-  métadonnées (éditeur, produit, version) à chaque release.
-- Ne pas recompacter ni renommer un binaire signé (cela casse la signature).
-- Pas d'UPX/packer (l'app n'en utilise pas), pas de ffmpeg embarqué dans le `.exe`
-  (il est téléchargé séparément par winget) : moins de code suspect pour les heuristiques.
-- Publier sur une page stable (GitHub Releases) avec le SHA-256 généré.
-- Signaler un faux positif à Microsoft :
-  <https://www.microsoft.com/en-us/wdsi/filesubmission> (choisir **Microsoft Defender
-  SmartScreen**). Faire de même chez l'éditeur antivirus concerné.
-- SmartScreen : une signature récente sans réputation peut encore afficher un avertissement.
-  Il disparaît avec le temps et le nombre de téléchargements ; EV/Azure partent avec une
-  meilleure réputation qu'un simple OV.
+- Sign **both the executable and the installer**, with the same certificate and the same metadata (publisher,
+  product, version) on every release.
+- Do not repack or rename a signed binary (that breaks the signature).
+- No UPX/packer and no ffmpeg embedded in the `.exe` (ffmpeg is downloaded separately by winget), which gives
+  heuristics less suspicious code to flag.
+- Publish on a stable page (GitHub Releases) with SHA-256 checksums.
+- Report false positives to Microsoft:
+  <https://www.microsoft.com/en-us/wdsi/filesubmission> (choose **Microsoft Defender SmartScreen**), and to
+  the relevant antivirus vendor.
+- SmartScreen: a new signature without reputation can still show a warning. It fades over time and downloads;
+  EV/Azure start with a stronger reputation than a plain OV certificate.
 
-## Checklist de release
+## Release checklist
 
-1. Même version dans `package.json`, `src-tauri/Cargo.toml` et `src-tauri/tauri.conf.json`.
-2. `npm run installateur` → installateur signé (si certificat configuré).
-3. `PROJECTX_SIGN_CMD` défini, puis `npm run portable` → zip + SHA-256.
-4. Vérifier `Get-AuthenticodeSignature` sur les deux `.exe`.
-5. Vérifier Propriétés → Détails : Dolil, ProjectX Player, version, MIT.
-6. Publier les fichiers et les `.sha256` ; signaler les faux positifs si besoin.
+1. Same version in `package.json`, `src-tauri/Cargo.toml` and `src-tauri/tauri.conf.json`.
+2. Local checks pass (`npm run build`, Rust tests, Clippy).
+3. Tag `v<version>` and push it to trigger the `Compiler` workflow.
+4. If SignPath is enabled, approve both signing requests in SignPath.
+5. Confirm the workflow succeeds and both Authenticode checks passed.
+6. Check the release assets: installer + `.exe.sha256`, portable ZIP + `.zip.sha256`.
+7. Verify Properties → Details: Dolil, ProjectX Player, version, MIT. Report false positives if needed.
 
 ## Sources
 
-- Tauri — Windows code signing : <https://v2.tauri.app/distribute/sign/windows/>
-- SignPath Foundation — conditions : <https://signpath.org/terms> et <https://signpath.org/apply>
-- Azure Artifact Signing : <https://learn.microsoft.com/en-us/azure/artifact-signing/quickstart>
-- Microsoft Defender SmartScreen et soumission de fichiers :
+- SignPath Foundation — conditions: <https://signpath.org/terms> and <https://signpath.org/apply>
+- SignPath — GitHub integration: <https://docs.signpath.io/trusted-build-systems/github>
+- SignPath — artifact configuration reference: <https://docs.signpath.io/artifact-configuration/reference>
+- Tauri — Windows code signing: <https://v2.tauri.app/distribute/sign/windows/>
+- Azure Artifact Signing: <https://learn.microsoft.com/en-us/azure/artifact-signing/quickstart>
+- Microsoft Defender SmartScreen and file submission:
   <https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/>

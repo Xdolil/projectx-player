@@ -8,11 +8,12 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 jobs:
   windows:
     runs-on: windows-latest
-    timeout-minutes: 90
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
 
@@ -32,24 +33,216 @@ jobs:
 
       - run: npm ci
 
+      - name: Read app version
+        id: version
+        shell: pwsh
+        run: |
+          $version = (Get-Content "src-tauri/tauri.conf.json" -Raw | ConvertFrom-Json).version
+          "version=$version" >> $env:GITHUB_OUTPUT
+
       # La clé TMDB n'est pas dans le dépôt : définir le secret PROJECTX_TMDB_CLE.
-      - run: npm run installateur
+      - name: Build application
+        run: npm run tauri -- build --no-bundle --no-sign
         env:
           PROJECTX_TMDB_CLE: ${{ secrets.PROJECTX_TMDB_CLE }}
 
-      # Réutilise le .exe compilé ci-dessus (pas de seconde compilation).
-      - run: node scripts/portable.mjs
+      # ---- Sans SignPath : installeur + portable non signés ----
+      - name: Build unsigned installer
+        if: ${{ vars.SIGNPATH_ORGANIZATION_ID == '' }}
+        run: npm run tauri -- bundle --bundles nsis --no-sign
+
+      - name: Build unsigned portable
+        if: ${{ vars.SIGNPATH_ORGANIZATION_ID == '' }}
+        run: node scripts/portable.mjs
+
+      # ---- SignPath Foundation : signe d'abord l'exécutable, puis l'installeur ----
+      - name: Mark executable for NSIS
+        if: ${{ vars.SIGNPATH_ORGANIZATION_ID != '' }}
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $exe = "src-tauri/target/release/ProjectX Player.exe"
+          if (-not (Test-Path -LiteralPath $exe -PathType Leaf)) {
+            throw "Executable not found: $exe"
+          }
+          $unknown = "__TAURI_BUNDLE_TYPE_VAR_UNK"
+          $nsis = "__TAURI_BUNDLE_TYPE_VAR_NSS"
+          $bytes = [System.IO.File]::ReadAllBytes($exe)
+          $text = [System.Text.Encoding]::GetEncoding(28591).GetString($bytes)
+          $index = $text.IndexOf($unknown, [System.StringComparison]::Ordinal)
+          if ($index -lt 0) {
+            throw "Tauri bundle type placeholder not found in $exe"
+          }
+          if ($text.IndexOf($unknown, $index + 1, [System.StringComparison]::Ordinal) -ge 0) {
+            throw "Multiple Tauri bundle type placeholders found in $exe"
+          }
+          if ($text.Contains($nsis)) {
+            throw "Executable already contains the NSIS bundle type marker"
+          }
+          $marker = [System.Text.Encoding]::ASCII.GetBytes($nsis)
+          [System.Array]::Copy($marker, 0, $bytes, $index, $marker.Length)
+          [System.IO.File]::WriteAllBytes($exe, $bytes)
+
+      - name: Stage executable for SignPath
+        if: ${{ vars.SIGNPATH_ORGANIZATION_ID != '' }}
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force signpath-binary-input | Out-Null
+          Copy-Item -LiteralPath "src-tauri/target/release/ProjectX Player.exe" -Destination "signpath-binary-input/ProjectX-Player.exe" -Force
+
+      - name: Upload executable for SignPath
+        id: upload-binary
+        if: ${{ vars.SIGNPATH_ORGANIZATION_ID != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: projectx-signpath-binary-${{ github.run_id }}-${{ github.run_attempt }}
+          path: signpath-binary-input/ProjectX-Player.exe
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Sign executable with SignPath Foundation
+        if: ${{ vars.SIGNPATH_ORGANIZATION_ID != '' }}
+        uses: signpath/github-action-submit-signing-request@v3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG || 'projectx-player' }}
+          signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG || 'release-signing' }}
+          artifact-configuration-slug: ${{ vars.SIGNPATH_BINARY_ARTIFACT_CONFIGURATION_SLUG || 'windows-binary' }}
+          github-artifact-id: ${{ steps.upload-binary.outputs.artifact-id }}
+          wait-for-completion: true
+          wait-for-completion-timeout-in-seconds: 3600
+          output-artifact-directory: signpath-signed-binary
+          parameters: |
+            version: ${{ toJSON(steps.version.outputs.version) }}
+
+      - name: Verify signed executable
+        if: ${{ vars.SIGNPATH_ORGANIZATION_ID != '' }}
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $signed = "signpath-signed-binary/ProjectX-Player.exe"
+          if (-not (Test-Path -LiteralPath $signed -PathType Leaf)) {
+            throw "Signed executable not found: $signed"
+          }
+          $sig = Get-AuthenticodeSignature -LiteralPath $signed
+          if ($sig.Status -ne "Valid" -or -not $sig.SignerCertificate) {
+            throw "Invalid signature for $signed : $($sig.Status) $($sig.StatusMessage)"
+          }
+          if ($sig.SignerCertificate.Subject -notmatch "SignPath Foundation") {
+            throw "Unexpected signer for $signed : $($sig.SignerCertificate.Subject)"
+          }
+          Write-Host "Signed: $signed -> $($sig.SignerCertificate.Subject)"
+          Copy-Item -LiteralPath $signed -Destination "src-tauri/target/release/ProjectX Player.exe" -Force
+
+      - name: Build signed portable
+        if: ${{ vars.SIGNPATH_ORGANIZATION_ID != '' }}
+        env:
+          PROJECTX_PORTABLE_EXE: signpath-signed-binary/ProjectX-Player.exe
+        run: node scripts/portable.mjs
+
+      - name: Build installer from signed executable
+        if: ${{ vars.SIGNPATH_ORGANIZATION_ID != '' }}
+        shell: pwsh
+        run: |
+          $exe = "src-tauri/target/release/ProjectX Player.exe"
+          $before = (Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash
+          npm run tauri -- bundle --bundles nsis --no-sign --no-binary-patching
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $after = (Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash
+          if ($before -ne $after) {
+            throw "The signed executable was modified while bundling the installer"
+          }
+          $sig = Get-AuthenticodeSignature -LiteralPath $exe
+          if ($sig.Status -ne "Valid") {
+            throw "The executable signature is no longer valid after bundling: $($sig.Status)"
+          }
+
+      - name: Stage installer for SignPath
+        if: ${{ vars.SIGNPATH_ORGANIZATION_ID != '' }}
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $version = "${{ steps.version.outputs.version }}"
+          $setup = "src-tauri/target/release/bundle/nsis/ProjectX Player_${version}_x64-setup.exe"
+          if (-not (Test-Path -LiteralPath $setup -PathType Leaf)) {
+            throw "Installer not found: $setup"
+          }
+          New-Item -ItemType Directory -Force signpath-installer-input | Out-Null
+          Copy-Item -LiteralPath $setup -Destination "signpath-installer-input/ProjectX-Player-setup.exe" -Force
+
+      - name: Upload installer for SignPath
+        id: upload-installer
+        if: ${{ vars.SIGNPATH_ORGANIZATION_ID != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: projectx-signpath-installer-${{ github.run_id }}-${{ github.run_attempt }}
+          path: signpath-installer-input/ProjectX-Player-setup.exe
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Sign installer with SignPath Foundation
+        if: ${{ vars.SIGNPATH_ORGANIZATION_ID != '' }}
+        uses: signpath/github-action-submit-signing-request@v3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG || 'projectx-player' }}
+          signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG || 'release-signing' }}
+          artifact-configuration-slug: ${{ vars.SIGNPATH_INSTALLER_ARTIFACT_CONFIGURATION_SLUG || 'windows-installer' }}
+          github-artifact-id: ${{ steps.upload-installer.outputs.artifact-id }}
+          wait-for-completion: true
+          wait-for-completion-timeout-in-seconds: 3600
+          output-artifact-directory: signpath-signed-installer
+          parameters: |
+            version: ${{ toJSON(steps.version.outputs.version) }}
+
+      - name: Verify signed installer
+        if: ${{ vars.SIGNPATH_ORGANIZATION_ID != '' }}
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $signed = "signpath-signed-installer/ProjectX-Player-setup.exe"
+          if (-not (Test-Path -LiteralPath $signed -PathType Leaf)) {
+            throw "Signed installer not found: $signed"
+          }
+          $sig = Get-AuthenticodeSignature -LiteralPath $signed
+          if ($sig.Status -ne "Valid" -or -not $sig.SignerCertificate) {
+            throw "Invalid signature for $signed : $($sig.Status) $($sig.StatusMessage)"
+          }
+          if ($sig.SignerCertificate.Subject -notmatch "SignPath Foundation") {
+            throw "Unexpected signer for $signed : $($sig.SignerCertificate.Subject)"
+          }
+          Write-Host "Signed: $signed -> $($sig.SignerCertificate.Subject)"
+          $version = "${{ steps.version.outputs.version }}"
+          Copy-Item -LiteralPath $signed -Destination "src-tauri/target/release/bundle/nsis/ProjectX Player_${version}_x64-setup.exe" -Force
+
+      - name: Generate installer SHA-256 checksum
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $version = "${{ steps.version.outputs.version }}"
+          $setup = "src-tauri/target/release/bundle/nsis/ProjectX Player_${version}_x64-setup.exe"
+          if (-not (Test-Path -LiteralPath $setup -PathType Leaf)) {
+            throw "Installer not found: $setup"
+          }
+          $hash = (Get-FileHash -LiteralPath $setup -Algorithm SHA256).Hash.ToLowerInvariant()
+          $line = "$hash  $(Split-Path -Leaf $setup)`n"
+          [System.IO.File]::WriteAllText("$setup.sha256", $line, [System.Text.UTF8Encoding]::new($false))
+          Write-Host $line.Trim()
 
       - uses: actions/upload-artifact@v4
         with:
           name: projectx-player-windows
           if-no-files-found: error
+          overwrite: true
           path: |
             src-tauri/target/release/bundle/nsis/*.exe
+            src-tauri/target/release/bundle/nsis/*.sha256
             dist-portable/*.zip
             dist-portable/*.sha256
 
-      # Crée la release GitHub et y attache l'installateur, le portable et les SHA-256.
+      # Crée la release GitHub et y attache l'installateur, le portable et les deux SHA-256.
       - uses: softprops/action-gh-release@v2
         if: startsWith(github.ref, 'refs/tags/')
         with:
@@ -59,15 +252,19 @@ jobs:
 
             Windows 10/11 (64-bit). Download the installer or the portable ZIP below.
 
-            - **Installer (recommended):** `ProjectX Player_*_x64-setup.exe`
-            - **Portable:** `ProjectX-Player-*-portable.zip`
-            - **Checksums:** a `.sha256` file is provided for the portable ZIP.
+            - **Installer (recommended):** `ProjectX Player_<version>_x64-setup.exe`
+            - **Portable:** `ProjectX-Player-<version>-portable.zip`
+            - **Checksums:** SHA-256 files are provided for the installer (`.exe.sha256`) and for the portable ZIP (`.zip.sha256`).
+            - **Code signing:** ${{ vars.SIGNPATH_ORGANIZATION_ID != '' && 'signed via SignPath Foundation (free code signing provided by SignPath.io, certificate by SignPath Foundation)' || 'unsigned — the project is applying to SignPath Foundation' }}
 
-            Read the [README](https://github.com/Xdolil/projectx-player#readme) for the installation, add-on and IPTV guides.
+            **Code signing policy:** [team roles, signed files and privacy](https://github.com/Xdolil/projectx-player/blob/main/docs/CODE_SIGNING_POLICY.md)
+
+            Read the [README](https://github.com/Xdolil/projectx-player#readme) and the [user guide](https://github.com/Xdolil/projectx-player/blob/main/docs/GUIDE.md).
           fail_on_unmatched_files: true
           files: |
             src-tauri/target/release/bundle/nsis/*.exe
+            src-tauri/target/release/bundle/nsis/*.sha256
             dist-portable/*.zip
             dist-portable/*.sha256
 
-      # Signature : voir docs/SIGNATURE.md (SignPath, Azure ou certificat OV/EV).
+      # Signature : voir docs/SIGNATURE.md et docs/CODE_SIGNING_POLICY.md (SignPath Foundation).

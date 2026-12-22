@@ -26,10 +26,11 @@ Download the latest release from the [Releases page](https://github.com/Xdolil/p
 - **Installer (recommended):** run `ProjectX Player_<version>_x64-setup.exe`. It installs for your Windows account only, so no administrator rights are needed, and adds a Start menu shortcut.
 - **Portable:** unzip `ProjectX-Player-<version>-portable.zip` anywhere you can write (a USB stick works), then run `ProjectX Player.exe`. Your data stays in the `donnees` folder next to it.
 
-Requirements: Windows 10 or 11, 64-bit. WebView2 is already part of Windows; the installer downloads it if it is missing.
+Requirements: Windows 10 or 11, 64-bit. WebView2 is already part of Windows; the installer downloads it if it is missing. Each release includes a `.sha256` file for the installer and for the portable ZIP so you can verify your download.
 
-> **"Windows protected your PC"?** The app is not code-signed yet, so SmartScreen does not know the publisher.
-> Click **More info**, then **Run anyway**. Every release is built by GitHub Actions from this repository.
+> **"Windows protected your PC"?** Releases published before the project is approved by SignPath Foundation are not code-signed yet, so SmartScreen does not know the publisher.
+> Click **More info**, then **Run anyway**. Once signing is active, releases show **SignPath Foundation** as the publisher. Every release is built by GitHub Actions from this repository.
+> See the [Code signing policy](CODE_SIGNING_POLICY.md) for roles, signed files and privacy.
 
 ## 2. First launch
 

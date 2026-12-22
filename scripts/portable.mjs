@@ -4,7 +4,7 @@
 import { execFileSync, execSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { basename, dirname, join } from "node:path";
+import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const racine = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -12,10 +12,14 @@ const { version } = JSON.parse(readFileSync(join(racine, "package.json"), "utf8"
 const release = join(racine, "src-tauri", "target", "release");
 
 // `mainBinaryName` de tauri.conf.json, avec l'ancien nom en secours.
-const exe = ["ProjectX Player.exe", "projectx-player.exe"]
-  .map((nom) => join(release, nom))
-  .find(existsSync);
-if (!exe) {
+// PROJECTX_PORTABLE_EXE permet d'empaqueter un .exe déjà signé (SignPath).
+const exeFourni = process.env.PROJECTX_PORTABLE_EXE;
+const exe = exeFourni
+  ? resolve(racine, exeFourni)
+  : ["ProjectX Player.exe", "projectx-player.exe"]
+      .map((nom) => join(release, nom))
+      .find(existsSync);
+if (!exe || !existsSync(exe)) {
   console.error("Aucun .exe compilé. Lance d'abord : npm run tauri build -- --no-bundle");
   process.exit(1);
 }
@@ -68,7 +72,7 @@ if (cmdSignature) {
   execSync(cmdSignature.replaceAll("%1", `"${join(dossier, "ProjectX Player.exe")}"`), {
     stdio: "inherit",
   });
-} else {
+} else if (!exeFourni) {
   console.warn("PROJECTX_SIGN_CMD absent : le .exe portable restera non signé.");
 }
 

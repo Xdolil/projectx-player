@@ -45,12 +45,14 @@ It is free, open source under the MIT license, with no account, no ads and no bu
 
 Windows 10 or 11, 64-bit. The installer downloads WebView2 if it is missing.
 
+Read the [Code signing policy](docs/CODE_SIGNING_POLICY.md) for team roles, signed files and the privacy policy. ProjectX Player is applying to SignPath Foundation; once approved, releases are signed by SignPath.io with a certificate from SignPath Foundation, and Windows shows **SignPath Foundation** as the publisher.
+
 ## Install on Windows
 
 1. Download the installer or the portable ZIP from the latest release.
 2. Installer: double-click the `.exe`. Portable: unzip the archive, then run `ProjectX Player.exe`.
 3. The app opens on the Home page. The first launch offers a connection test.
-4. The installer is not code-signed yet. If SmartScreen shows "Unknown publisher", click **More info**, then **Run anyway**. The build comes from this repository, and the release includes checksums.
+4. SmartScreen: signed releases show **SignPath Foundation** as the publisher. Releases published before SignPath Foundation approval are unsigned; if Windows shows "Unknown publisher", click **More info**, then **Run anyway**. The build comes from this repository, and every release includes a `.sha256` checksum for the installer and for the portable ZIP.
 
 ## Update notifications
 
@@ -83,9 +85,9 @@ ffmpeg is not bundled (about 200 MB). The app can install it with winget, or you
 
 ## Security and signing
 
-Builds are currently unsigned, so Windows SmartScreen can show "Unknown publisher". This does not mean the file is malicious, but it does mean Windows cannot verify the publisher. The installer and portable ZIP are built by GitHub Actions from this repository. Release assets include a SHA-256 checksum where available.
+ProjectX Player is applying to the [SignPath Foundation](https://signpath.org) open-source code signing program. The release workflow already supports SignPath: once the project is approved and the signing credentials are configured, the application executable and the installer are signed by SignPath.io with a certificate from SignPath Foundation, and Windows shows **SignPath Foundation** as the publisher. Every signed release is built from this repository by GitHub Actions on GitHub-hosted runners and manually approved before publication. Until the first signed release is available, Windows SmartScreen can show "Unknown publisher". This does not mean the file is malicious, but it means Windows cannot verify the publisher yet. Every release includes SHA-256 checksums for the installer and the portable ZIP.
 
-Code-signing options are documented in [docs/SIGNATURE.md](docs/SIGNATURE.md).
+Read the [Code signing policy](docs/CODE_SIGNING_POLICY.md) for team roles, signed files, privacy and the third-party services the app uses. Signing setup and alternative signing options are documented in [docs/SIGNATURE.md](docs/SIGNATURE.md).
 
 ## License
 
