@@ -227,7 +227,10 @@ jobs:
             throw "Installer not found: $setup"
           }
           $hash = (Get-FileHash -LiteralPath $setup -Algorithm SHA256).Hash.ToLowerInvariant()
-          $line = "$hash  $(Split-Path -Leaf $setup)`n"
+          # GitHub remplace les espaces des noms d'assets par des points : le
+          # fichier .sha256 doit citer le nom réellement publié sur la release.
+          $assetName = (Split-Path -Leaf $setup) -replace ' ', '.'
+          $line = "$hash  $assetName`n"
           [System.IO.File]::WriteAllText("$setup.sha256", $line, [System.Text.UTF8Encoding]::new($false))
           Write-Host $line.Trim()
 
@@ -250,11 +253,11 @@ jobs:
           body: |
             ## ProjectX Player ${{ github.ref_name }}
 
-            Windows 10/11 (64-bit). Download the installer or the portable ZIP below.
+            Windows 10/11 (64-bit), with Stremio-compatible add-ons, IPTV/M3U playlists and torrent streaming built in. Download the installer or the portable ZIP below.
 
-            - **Installer (recommended):** `ProjectX Player_<version>_x64-setup.exe`
+            - **Installer (recommended):** `ProjectX.Player_<version>_x64-setup.exe`
             - **Portable:** `ProjectX-Player-<version>-portable.zip`
-            - **Checksums:** SHA-256 files are provided for the installer (`.exe.sha256`) and for the portable ZIP (`.zip.sha256`).
+            - **Checksums:** SHA-256 files use the same asset name: `ProjectX.Player_<version>_x64-setup.exe.sha256` and `ProjectX-Player-<version>-portable.zip.sha256`.
             - **Code signing:** ${{ vars.SIGNPATH_ORGANIZATION_ID != '' && 'signed via SignPath Foundation (free code signing provided by SignPath.io, certificate by SignPath Foundation)' || 'unsigned — the project is applying to SignPath Foundation' }}
 
             **Code signing policy:** [team roles, signed files and privacy](https://github.com/Xdolil/projectx-player/blob/main/docs/CODE_SIGNING_POLICY.md)

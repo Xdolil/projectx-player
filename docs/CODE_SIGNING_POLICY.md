@@ -14,7 +14,7 @@ ProjectX Player is a free, open-source Windows application released under the [M
 When a release is signed, SignPath signs two files from the same workflow run:
 
 1. the application executable `ProjectX Player.exe`, shipped in `ProjectX-Player-<version>-portable.zip` and embedded in the installer;
-2. the NSIS installer `ProjectX Player_<version>_x64-setup.exe`, built from the already signed executable.
+2. the NSIS installer `ProjectX.Player_<version>_x64-setup.exe`, built from the already signed executable.
 
 The executable is submitted first. Once its signature is verified, the workflow builds the portable ZIP and the NSIS installer from that signed executable, then submits the installer as a second signing request. Both requests require manual approval.
 
@@ -24,11 +24,9 @@ The ZIP archive itself is not signed: the workflow packages the signed executabl
 
 Releases published before the project is approved by SignPath Foundation are unsigned, and Windows SmartScreen may show "Unknown publisher" for them. Signed releases show **SignPath Foundation** as the publisher.
 
-## Privacy
+## Privacy policy
 
-ProjectX Player has no user account, no telemetry and no advertising. The project does not operate any server and does not collect personal data.
-
-SignPath Foundation asks projects to state: "This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it." ProjectX Player only contacts the third-party services listed below and never sends requests to the project maintainers.
+ProjectX Player has no user account, no telemetry and no advertising. The project does not operate any server and does not collect personal data. The app contacts only the third-party services listed below and never sends requests to the project maintainers.
 
 - **Update check (automatic).** At startup and every six hours, the app requests the latest release metadata from the GitHub Releases API (`api.github.com`). The request carries no account or personal data beyond standard HTTPS request metadata (such as your IP address) processed by GitHub to deliver the response. No update is downloaded or installed automatically; clicking **Download** opens the release page in your browser.
 - **Connection test (first launch and on request).** The first launch opens a connection test, and you can run it again from Settings. It measures your download speed against Cloudflare's speed test endpoint (`speed.cloudflare.com`).
@@ -37,7 +35,7 @@ SignPath Foundation asks projects to state: "This program will not transfer any 
 - **Trailers.** Clicking a trailer opens it on YouTube in your browser.
 - **ffmpeg (optional).** If you choose to install ffmpeg from Settings, the app launches `winget`, which contacts Microsoft's package sources.
 
-These third-party services apply their own privacy policies, including [GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement), [TMDB](https://www.themoviedb.org/privacy-policy), [OpenSubtitles](https://www.opensubtitles.com/privacy), [Cloudflare](https://www.cloudflare.com/privacypolicy/) and [SignPath.io](https://about.signpath.io/privacy-policy). Add-on and IPTV providers' policies are set by their respective operators.
+These third-party services apply their own privacy policies, including [GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement), [TMDB](https://www.themoviedb.org/privacy-policy), [OpenSubtitles](https://www.opensubtitles.com/privacy), [Internet Archive](https://archive.org/about/terms.php), [Cloudflare](https://www.cloudflare.com/privacypolicy/) and [SignPath.io](https://about.signpath.io/privacy-policy). Add-on, IPTV and website providers' policies are set by their respective operators.
 
 ## Uninstall
 

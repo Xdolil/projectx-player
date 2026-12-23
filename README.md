@@ -40,7 +40,7 @@ It is free, open source under the MIT license, with no account, no ads and no bu
 
 | Format | File | Notes |
 | --- | --- | --- |
-| Installer (recommended) | `ProjectX Player_<version>_x64-setup.exe` | Installs for the current user, no admin rights. Adds a Start menu shortcut. |
+| Installer (recommended) | `ProjectX.Player_<version>_x64-setup.exe` | Installs for the current user, no admin rights. Adds a Start menu shortcut. |
 | Portable | `ProjectX-Player-<version>-portable.zip` | Unzip anywhere you can write. Run `ProjectX Player.exe`. Data stays in the `donnees` folder next to the executable. |
 
 Windows 10 or 11, 64-bit. The installer downloads WebView2 if it is missing.
@@ -63,16 +63,18 @@ ProjectX Player checks the latest GitHub release at startup and every six hours.
 - The app does not install updates silently.
 - Offline or rate-limited checks fail silently.
 
-The check reads `https://api.github.com/repos/Xdolil/projectx-player/releases/latest` and compares the release tag with the app version from `src-tauri/tauri.conf.json`.
+The check reads `https://api.github.com/repos/Xdolil/projectx-player/releases/latest` and compares the release tag with the installed app version (set from `src-tauri/tauri.conf.json` at build time).
 
 ## Build from source
 
-Requirements: Node.js 20+, Rust stable, WebView2 and [NASM](https://www.nasm.us) (for the AV1 decoder). Put NASM in your `PATH`, or set the `NASM` environment variable to `nasm.exe`.
+Requirements: Node.js 20.19+ or 22.12+, Rust stable, WebView2 and [NASM](https://www.nasm.us) (for the AV1 decoder). Put NASM in your `PATH`, or set the `NASM` environment variable to `nasm.exe`.
 
 ```sh
 npm install
 npm run tauri dev
 ```
+
+TMDB metadata uses an API key that is not committed to this repository. To include it in your own build, set `PROJECTX_TMDB_CLE` to your TMDB API key or write the key to `src-tauri/secrets/tmdb.cle` (ignored by Git). Without a key, the app still builds and add-ons and IPTV work, but TMDB metadata is unavailable. The release workflow reads the key from the `PROJECTX_TMDB_CLE` repository secret.
 
 Build the installer and the portable ZIP:
 

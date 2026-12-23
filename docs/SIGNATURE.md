@@ -40,9 +40,7 @@ SignPath signs open-source projects with its own certificate. Main conditions (s
 - a "Code signing policy" page on the project home page;
 - verifiable reputation: a brand-new project can be rejected, and a torrent player may be reviewed closely.
 
-Because the project must already be released in the form to be signed, the first release (0.1.0) may have to
-go out unsigned while the application is pending. Once approved, subsequent releases are signed automatically
-by the workflow.
+Because the project must already be released in the form to be signed, the initial 0.1.0 release was published unsigned while the application is pending. Once approved, subsequent releases are signed through the workflow, with manual approval for each signing request.
 
 ### How the workflow signs
 
@@ -64,7 +62,7 @@ Both requests require manual approval in SignPath. Each PE file is checked again
 
 ### Setup checklist
 
-1. Publish a release of the project on GitHub (unsigned 0.1.0 is acceptable for the application).
+1. Publish an initial release of the project on GitHub (the 0.1.0 release is unsigned).
 2. Apply at <https://signpath.org/apply> with the repository URL and the code signing policy page URL.
 3. After approval, install the SignPath GitHub App and link the repository to the SignPath project.
 4. Create the project (`projectx-player`), the signing policy (`release-signing`) with manual approval, and
@@ -175,10 +173,11 @@ Get-AuthenticodeSignature "dist-portable\ProjectX-Player-0.1.0-portable\ProjectX
 
 ## Reducing antivirus false positives
 
-- Sign **both the executable and the installer**, with the same certificate and the same metadata (publisher,
-  product, version) on every release.
+- Sign **both the executable and the installer**, with the same certificate, product name and version on
+  every release. The portable executable also carries `Dolil` as `CompanyName`; the NSIS installer leaves
+  `CompanyName` blank.
 - Do not repack or rename a signed binary (that breaks the signature).
-- No UPX/packer and no ffmpeg embedded in the `.exe` (ffmpeg is downloaded separately by winget), which gives
+- No UPX/packer and no embedded ffmpeg (ffmpeg is installed separately with winget), which gives
   heuristics less suspicious code to flag.
 - Publish on a stable page (GitHub Releases) with SHA-256 checksums.
 - Report false positives to Microsoft:
@@ -193,9 +192,13 @@ Get-AuthenticodeSignature "dist-portable\ProjectX-Player-0.1.0-portable\ProjectX
 2. Local checks pass (`npm run build`, Rust tests, Clippy).
 3. Tag `v<version>` and push it to trigger the `Compiler` workflow.
 4. If SignPath is enabled, approve both signing requests in SignPath.
-5. Confirm the workflow succeeds and both Authenticode checks passed.
-6. Check the release assets: installer + `.exe.sha256`, portable ZIP + `.zip.sha256`.
-7. Verify Properties → Details: Dolil, ProjectX Player, version, MIT. Report false positives if needed.
+5. Confirm the workflow succeeds; if signing is enabled, confirm both Authenticode checks passed.
+6. Check the release assets: `ProjectX.Player_<version>_x64-setup.exe` with its `.sha256`, and
+   `ProjectX-Player-<version>-portable.zip` with its `.sha256`. GitHub replaces spaces in uploaded asset
+   names with dots; the installer checksum file must reference the dotted asset name.
+7. Verify Properties → Details: product name `ProjectX Player`, the release version and the copyright
+   `© 2026 Dolil — ProjectX Player (MIT)`. The portable executable also lists `Dolil` as `CompanyName`; the
+   installer leaves `CompanyName` blank. Report false positives if needed.
 
 ## Sources
 
